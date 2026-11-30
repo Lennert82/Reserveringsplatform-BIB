@@ -268,7 +268,7 @@ export interface Clinic {
    */
   endTime: string;
   /**
-   * If your course gave you a personal code for warm-up 4, put it in this summary.
+   * A short description of the room: what it offers and who it suits.
    */
   summary: string;
   /**
@@ -292,7 +292,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many groups can reserve this time slot. A room takes 1: one group per hour.
    */
   places: number;
   label?: string | null;
