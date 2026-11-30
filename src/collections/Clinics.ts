@@ -43,7 +43,7 @@ export const Clinics: CollectionConfig = {
       type: 'textarea',
       required: true,
       admin: {
-        description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
+        description: 'A short description of the room: what it offers and who it suits.',
       },
     },
     // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
