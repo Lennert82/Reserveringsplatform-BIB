@@ -11,6 +11,9 @@ import { SITE_NAME } from '@/content/campus-cycle'
 
 const LINKS = [
   { href: '/about', label: 'About' },
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/room-rules', label: 'Room rules' },
+  { href: '/faq', label: 'Questions and answers' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
 ]
