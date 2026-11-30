@@ -17,8 +17,8 @@ Whether the site measures how it is used, and with which tool. Its reader comes 
 ## The decision
 
 - **We chose:** Vercel Web Analytics.
-- **What we installed, and where its settings are:** Not installed yet. It will be switched on with NEXT_PUBLIC_ANALYTICS=vercel in the project's environment variables in Vercel and with Enable on the project's Analytics tab (see src/lib/analytics.ts).
-- **How we checked that it does what we expected:** Not installed yet.
+- **What we installed, and where its settings are:** On 30 November 2026 we set NEXT_PUBLIC_ANALYTICS=vercel in the project's environment variables in Vercel (for Production) and pressed Enable on the project's Analytics tab, on the Hobby plan (see src/lib/analytics.ts). The code needed no change.
+- **How we checked that it does what we expected:** Not checked on the live site yet when this was written. The Enable dialog on the Hobby plan listed 50,000 events a month and 30 days of history, and showed "No Custom Events", so on this plan we expect page views only, not filter_used and booking_saved. The new build and the first numbers in the Analytics tab still have to be looked at.
 - **Who took part in the decision:** Lennert proposed it, with an AI assistant looking up the facts below. The whole team (Lennert, Achiel, Jean, Martijn, Mauro and Barre) agreed on 27 November 2026.
 
 ## Why
