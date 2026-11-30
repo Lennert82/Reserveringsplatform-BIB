@@ -18,14 +18,14 @@ Whether the site connects to another service, and to which. Its reader comes lat
 ## The decision
 
 - **We chose:** A map from OpenStreetMap on the Contact page.
-- **What we installed, and where its settings are:** Not installed yet. It is one frame in src/app/(site)/contact/page.tsx, from recipe R11 in docs/guides/recipes.md. It is made in a pull request by Achiel.
-- **How we checked that it does what we expected:** Not installed yet.
+- **What we installed, and where its settings are:** One frame and one link under it in src/app/(site)/contact/page.tsx, from recipe R11 in docs/guides/recipes.md. It was made in pull request #6 by Achiel and merged on 30 November 2026. It has no settings of its own: the place is set in the frame's web address (the bbox and marker parts).
+- **How we checked that it does what we expected:** On 30 November 2026 the live Contact page was opened in a browser: the map shows the centre of Ghent with a marker and the OpenStreetMap credit line, and a link under it goes to the map on its own page. A request for the frame's page and for one map tile returned no Set-Cookie header. We did not inspect the browser's own storage, so a cookie set by a script is not ruled out.
 - **Who took part in the decision:** Lennert proposed it, with an AI assistant looking up the facts below. The whole team (Lennert, Achiel, Jean, Martijn, Mauro and Barre) agreed on 27 November 2026.
 
 ## Why
 
 - **Why we chose it:** (1) It needs no account and no key, so nobody has to manage a secret. (2) Recipe R11 in docs/guides/recipes.md gives the exact code and says it was run on a fresh starter. (3) OpenStreetMap's tile usage policy asks for visible attribution and warns about heavy use, and our contact page is small.
-- **What this evidence cannot tell us:** The policy page does not mention the frame embed that openstreetmap.org offers, so it does not say whether that embed is covered. It also cannot tell us whether the embed sets cookies; we check that on the live page once it is installed.
+- **What this evidence cannot tell us:** The policy page does not mention the frame embed that openstreetmap.org offers, so it does not say whether that embed is covered. It also cannot tell us whether the embed sets cookies; the check described above found no cookie header but did not look at the browser's own storage.
 
 ## Consequences
 
@@ -33,7 +33,7 @@ Whether the site connects to another service, and to which. Its reader comes lat
 - **Who maintains it:** Achiel.
 - **What we give up:** The map shows an invented place (the centre of Ghent), because Boekenbrug is a fictional library.
 - **How we could leave the service later:** Delete the frame and the link under it from the Contact page.
-- **The personal data that leaves our site, and whether it needs a cookie banner:** openstreetmap.org receives each user's internet address when the map loads. We write that on the privacy page. We have not yet checked whether the frame sets cookies.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** openstreetmap.org receives each user's internet address when the map loads. We wrote that on the privacy page, under "The map on the Contact page". A first check found no cookie header (see above), but we did not inspect the browser's own storage, so we have not shown that the frame sets no cookies.
 - **What happens to our site when the service is down:** The frame stays empty; the place and the e-mail address are still shown as text.
 
 ## Facts read on
