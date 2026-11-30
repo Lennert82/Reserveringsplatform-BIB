@@ -8,22 +8,18 @@ import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
 import { SITE_NAME } from '@/content/campus-cycle'
-import { formatWhen, imageFrom } from '@/lib/format'
+import { formatWhen } from '@/lib/format'
 import config from '@/payload.config'
 
-// Read the database on every visit, never once while the site is built: editors' changes then show
-// at once, and the build needs no database.
-export const dynamic = 'force-dynamic'
 
-// The home page's picture, from the media library. To use another one, upload it in /admin and put
-// its file name here.
-const HOME_IMAGE = 'workshop-tools'
+
+
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
   const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
+
   // The newest clinic: the one a user can book now.
   const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
   // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
@@ -34,7 +30,7 @@ export default async function HomePage() {
       <Hero
         title={home?.title ?? SITE_NAME}
         text={home?.intro}
-        image={imageFrom(picture)}
+      
         actions={
           <ButtonLink href={clinic ? `/rooms/${clinic.slug}` : '/rooms'} size="lg">
             Rooms
