@@ -54,7 +54,7 @@ export default async function HomePage() {
             </>
           ) : (
             <>
-              <p className="font-semibold">The Rooms opens soon</p>
+              <p className="font-semibold">The rooms open soon</p>
               <p>When they open, you can book an hour here for your group.</p>
             </>
           )}
