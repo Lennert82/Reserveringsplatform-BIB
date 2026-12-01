@@ -101,7 +101,13 @@ export default async function BookedPage({ params, searchParams }: Props) {
                 <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{facts.place}</dd>
               </>
             )}
+            <dt className="text-ink-soft">Booking number</dt>
+            <dd className="font-semibold">{id}</dd>
           </dl>
+          <p>
+            This booking is under the name and e-mail address you entered. We do not show those details here and we do not send a
+            confirmation e-mail, so keep your booking number and come to the room at the time above.
+          </p>
         </section>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={`/rooms/${clinic.slug}`} variant="secondary">Back to the room</ButtonLink>
