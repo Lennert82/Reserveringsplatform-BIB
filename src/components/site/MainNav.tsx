@@ -27,7 +27,7 @@ const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
 const LOGIN_LINK = { href: '/account/login', label: 'Log in' }
 
 // "page": this exact page is open. "true": a page inside this part of the site is open, for example
-// one clinic's page under Repair clinic.
+// one room's page under Rooms.
 function currentFor(href: string, pathname: string): 'page' | 'true' | undefined {
   if (pathname === href) return 'page'
   if (href === '/') return undefined

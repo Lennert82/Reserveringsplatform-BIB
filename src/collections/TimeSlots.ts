@@ -15,7 +15,7 @@ export function brusselsTime(startsAt: string | Date | null | undefined): string
   return new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, dateStyle: 'medium', timeStyle: 'short' }).format(date)
 }
 
-// One bookable half hour of a clinic.
+// One bookable hour of a room.
 export const TimeSlots: CollectionConfig = {
   slug: 'timeSlots',
   admin: {
@@ -34,7 +34,7 @@ export const TimeSlots: CollectionConfig = {
       ),
     ],
     beforeChange: [
-      requireExistingRelation('clinic', 'clinics', 'This clinic no longer exists. Choose another clinic.'),
+      requireExistingRelation('clinic', 'clinics', 'This room no longer exists. Choose another room.'),
       preventCapacityReduction,
     ],
     afterRead: [

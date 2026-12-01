@@ -1,14 +1,9 @@
-// Small helpers that turn stored values into the words users read. Every page uses these, so a price
+// Small helpers that turn stored values into the words users read. Every page uses these, so a day
 // or a time looks the same everywhere on the site (and you change the format here, once).
 import type { Media } from '@/payload-types'
 
-// The time zone every time on the site is shown in: the clinic's own. The database keeps UTC.
+// The time zone every time on the site is shown in: the library's own. The database keeps UTC.
 export const SITE_TIME_ZONE = 'Europe/Brussels'
-
-/** 15 -> "EUR 15". */
-export function formatPrice(euros: number): string {
-  return `EUR ${euros}`
-}
 
 // A space that never breaks a line (a non-breaking space), for words that belong together.
 const KEEP_TOGETHER = '\u00a0'
@@ -27,7 +22,7 @@ export function formatWhen({ day, startTime, endTime, latestEnd }: When): string
 }
 
 /**
- * When a clinic time slot starts, as people in Brussels read it: "Saturday 10 October, 15:00".
+ * When a room's time slot starts, as people in Brussels read it: "Saturday 10 October, 15:00".
  * The database keeps every time in UTC (world time), which is 1 hour behind Brussels in winter and 2 in
  * summer, so the stored value is always turned into Brussels time first. The list, the form and the
  * confirmation all use this, so a slot reads the same everywhere.

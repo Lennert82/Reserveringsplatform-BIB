@@ -1,8 +1,8 @@
-# Example task 2: book a clinic slot
+# Task 1: reserve a meeting room
 
-A user who wants their bicycle checked or repaired opens the **Repair clinic**, chooses a time slot
-that still has a place, gives a name and an e-mail address, and presses **Book this slot**. The
-booking is saved, and the confirmation page says so. A full slot cannot be booked.
+A user who needs a room for their group opens **Rooms**, chooses a room and a free hour, gives a name
+and an e-mail address, and presses **Book this slot**. The booking is saved, and the confirmation page
+says so. A full slot cannot be booked. In the code, a room is the `clinics` collection.
 
 ## Where it lives
 

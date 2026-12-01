@@ -1,5 +1,5 @@
 // The seed: puts the Boekenbrug example content into a new site's database, so the site has real
-// pages and images to show from its very first day.
+// pages to show from its very first day.
 //
 // It adds the example content ONCE PER DATABASE. After a run that finished without an error, it notes
 // that in the database (one row in a small table of its own: src/seed/exampleFlag.ts). Every later run
@@ -17,14 +17,14 @@
 // The first editor account (from FIRST_ADMIN_EMAIL and FIRST_ADMIN_PASSWORD) is a separate step that
 // runs first, on every run: it is created only when no editor exists yet (src/seed/run.ts).
 //
-// It creates no clinic, no time slots and no bookings: a later exercise in the course asks you to add
-// the clinic yourself in /admin.
+// It creates no rooms, no time slots, no topics, no activities and no bookings: editors add those in
+// /admin.
 //
 // To replace the example with your own content:
 // - before your first deploy: change the facts in src/content/campus-cycle.ts and the page texts
 //   below; after it, edit the records in /admin instead (the seed does not run again);
-// - each photo is listed in IMAGES (the photo itself goes in src/seed/images, with its source in
-//   SOURCES.md there);
+// - a photo is listed in IMAGES (the photo itself goes in src/seed/images, with its source in
+//   SOURCES.md there); Boekenbrug has none yet;
 // - to start from an empty site, set ADD_EXAMPLE_CONTENT to false before your first deploy: the first
 //   editor is still created. After it, delete the example records in /admin (they do not come back).
 import path from 'node:path'
@@ -34,7 +34,7 @@ import { CAMPUS_CYCLE, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
 import { PlainError } from '../lib/plainError'
 import { richText } from './richText'
 
-// true: a new site starts with the cycling clinic example. Set it to false before your first deploy to
+// true: a new site starts with the Boekenbrug pages below. Set it to false before your first deploy to
 // start from an empty site (only the first editor is created) and add your own content in /admin. After
 // your first deploy, changing it changes nothing: delete the example records in /admin instead (they
 // do not come back).
@@ -45,89 +45,41 @@ const IMAGES_FOLDER = fileURLToPath(new URL('./images/', import.meta.url))
 
 // The alt text describes each photo for people who cannot see it (a screen reader reads it out), so it
 // says what is in the picture, not just "a photo".
-const IMAGES = [
-  // The home page's picture.
-  {
-    filename: 'workshop-tools.jpg',
-    alt: 'A workshop wall full of bicycle tools: spanners, pliers and other tools hanging above a workbench',
-  },
-  // The clinic page's picture: the clinic itself is not in the seed, but its photo is ready for it.
-  {
-    filename: 'clinic-tools.jpg',
-    alt: 'Bicycle repair tools laid out on a table: an adjustable spanner, two tyre levers, Allen keys, sockets, a screwdriver and a patch kit',
-  },
-] as const
-
-// Most of these licences ask that wherever the photo is used, it names the photo, the photographer and
-// the licence, with links where that is possible. The about page ends with these lines (the same facts
-// as src/seed/images/SOURCES.md).
-const CC_BY_SA_3 = {
-  licence: 'CC BY-SA 3.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-}
-const CC_BY_SA_4 = {
-  licence: 'CC BY-SA 4.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-}
-const PHOTO_CREDITS = [
-  {
-    title: 'Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg',
-    page: 'https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg',
-    photographer: 'Downtowngal',
-    ...CC_BY_SA_4,
-  },
-  {
-    title: 'BicycleRepairTools.JPG',
-    page: 'https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG',
-    photographer: 'Gengiskanhg',
-    ...CC_BY_SA_3,
-  },
-]
+// Boekenbrug's pages use no photos yet. Add one here as { filename, alt } when a page needs it.
+const IMAGES: readonly { filename: string; alt: string }[] = []
 
 export const PAGES = [
   {
     title: 'Boekenbrug',
     slug: 'home',
-    // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
     intro:
-      'Boekenbrug is the library where you can reserve a meeting room and find lectures and tutoring.',
-    // No body: everything else on the home page comes from its own record: the clinic, and the pricing
-    // rule from the Site facts global.
+      'Boekenbrug is a library. Reserve a meeting room for a free hour, and find the lectures and tutoring sessions on a topic you care about.',
+    // No body: everything else on the home page comes from its own records: the newest room, and the
+    // "good to know" rule from the Site facts global.
   },
   {
     title: 'About Boekenbrug',
     slug: 'about',
-    intro: 'Who we are, what we do and where to find us.',
+    intro: 'Who we are, how the rooms and activities work and where to find us.',
     body: richText([
       {
         paragraph:
-          'Boekenbrug is a fictional library at a University. 6 students run it.',
+          'Boekenbrug is a fictional library, made for the course Building better websites. On this site you can reserve a meeting room for a free hour and find lectures and tutoring sessions on a topic you care about.',
       },
-      { heading: 'Tutors' },
-      // No times here: the clinic's own page shows them from its record, once it is open.
+      { heading: 'Rooms and activities' },
       {
-        paragraph: 'Bring your books and laptop so you can study. When the Boekenbrug is open, you first book a time slot on its page.',
+        paragraph:
+          'Each meeting room is booked for one fixed hour at a time. Lectures and tutoring sessions are listed by topic, and each activity has its own page.',
       },
       { heading: 'Where to find us' },
       // A link, not the address: the Contact page shows the place from the Site facts global.
       { paragraph: ['See the ', { text: 'Contact page', url: '/contact' }, '.'] },
-      { heading: 'Photo credits' },
-      { paragraph: 'The photos on this site come from Wikimedia Commons:' },
-      {
-        list: PHOTO_CREDITS.map((credit) => [
-          { text: credit.title, url: credit.page },
-          ` by ${credit.photographer}, licence `,
-          { text: credit.licence, url: credit.licenceUrl },
-        ]),
-      },
-      { paragraph: 'Each photo was resized from the original and is shared under its own licence, as listed.' },
     ]),
   },
   {
     title: 'Contact',
     slug: 'contact',
-    intro: 'Questions about the Boekenbrug? Send us an e-mail.',
+    intro: 'Questions about a room or an activity? Send us an e-mail.',
     // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
     body: richText([
       { paragraph: 'There is no contact form on this site: send an e-mail instead.' },
@@ -152,7 +104,7 @@ export const PAGES = [
       { heading: 'Who can see it' },
       {
         paragraph:
-          "Only the site's editors, who log in to /admin. If you have an account on this site, you can also see your own bookings after you log in.",
+          "Only the site's editors, who log in to /admin.",
       },
       { heading: 'How long it is kept' },
       { paragraph: 'Until an editor deletes it.' },
@@ -180,8 +132,8 @@ export const NO_BLOB_STORE_MESSAGE =
 export type SeedResult = { created: number; skipped: number }
 
 // Is `stored` the file `wanted`, perhaps under a number Payload added? When a file with the same name
-// is already in the upload folder, Payload saves the new one as clinic-tools-1.jpg (then -2, …),
-// and that is still the clinic photo.
+// is already in the upload folder, Payload saves the new one as photo-1.jpg (then -2, …), and that is
+// still the same photo.
 function sameImage(stored: string | null | undefined, wanted: string): boolean {
   if (!stored) return false
   const { name, ext } = path.parse(wanted)

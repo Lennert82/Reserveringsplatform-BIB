@@ -1,5 +1,5 @@
-// One clinic's page, /rooms/<slug>: example task 2, "book a clinic slot". It shows the clinic and
-// the booking form with the time slots that have not started yet and their places left.
+// One room's page, /rooms/<slug>: task 1, "reserve a meeting room". It shows the room and the
+// booking form with the time slots that have not started yet and their places left.
 // The checks and the save are in src/tasks/book-slot/ (see its README.md).
 //
 // Bookings are private: this page reads only HOW MANY bookings each slot has, never a name or an
