@@ -3,7 +3,7 @@
 Boekenbrug room booking. What we learned by watching people use the site. It is read by whoever decides
 whether the site can go live, and later by whoever improves it.
 
-Written by: Lennert (with an AI assistant). Round 1 (participant A) is done; round 2 (participant B, after the fix) is still to do.
+Written by: Martijn (with an AI assistant). Round 1 (participant A) is done; round 2 (participant B, after the fix) is still to do.
 
 ## What was tested, and how
 
