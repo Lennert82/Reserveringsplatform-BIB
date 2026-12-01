@@ -91,7 +91,7 @@ export const PAGES = [
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
     // says "The repair clinic opens soon".
     intro:
-      'Boekenbrug is the bicycle repair service at the college. Bring your bicycle for a check or a repair.',
+      'Boekenbrug is the library where you can reserve a meeting room and find lectures and tutoring.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing
     // rule from the Site facts global.
   },
