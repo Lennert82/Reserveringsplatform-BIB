@@ -1,119 +1,81 @@
 # Test report
 
-What you learned by watching people use your site. It is read by whoever decides whether the site can
-go live, and later by whoever improves it.
+Boekenbrug room booking. What we learned by watching people use the site. It is read by whoever decides
+whether the site can go live, and later by whoever improves it.
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-The report grows in two rounds. In the first round, one person does your primary task, and you fix the
-most important problem you saw. In the second round, a person does the same task again after your
-change, and you write the release check.
+Written by: Lennert (with an AI assistant). Round 1 (participant A) is done; round 2 (participant B, after the fix) is still to do.
 
 ## What was tested, and how
 
-<table width="100%"><tr></tr><tr><td>
+| | Participant A (round 1) | Participant B (round 2, after the fix) |
+| --- | --- | --- |
+| Who took part | A family member of a teammate, who had never seen the site and got no help | Someone who is not in the team, has never seen the site and gets no help: write who here after the test |
+| Device and browser | Laptop, Chrome | Fill in after the test |
+| Place and date | 1 December 2026, about 14:25 | Fill in after the test |
+| Version of the site | Commit d3ae9a8 | Commit d59c077 (pull request #14 merged). Check in Vercel that it is the live one right before the session |
 
-**Guidance.** One task and one person are enough for the first round. Read the task to the person
-in the same words you write here. Name nobody: write "a fellow learner" or "a family member". With
-nobody to ask, do the task yourself in a private window, and write that nobody else was watched. The
-person uses made-up details. Write the date with its year, like 6 May 2026.
-
-**Example:** Task: "Reserve one seat for the author talk on Thursday. Use made-up details." Who took
-part: one fellow learner, who had never seen our site. Success: she reserves the seat without help.
-Version of the site: the live site. Device and browser: her own phone and its browser. Place: the
-library. Date of the test: 6 May 2026.
-
-</td></tr></table>
-
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task (A):** "Reserve a meeting room for your group on Thursday 17 December at 10:00." Use made-up details; the site says it is a practice project. Do not say where to click.
+- **Task (B):** the same words, but with 11:00 or 15:00, because the booking of A took the 10:00 slot (each slot has one place). Or clear that booking in /admin first and keep 10:00. Check the free slots on /rooms/room-durme before the session.
+- **Success:** the participant reaches the confirmation page without help, in under 3 minutes. That page is titled "Booking saved", has the label "Saved" and says "Your booking is saved. This is a practice project: use made-up details; no one will contact you."
+- **Slots:** the time slots are fixed (Thursday 17 December, 10:00, 11:00, 14:00 and 15:00).
 
 ## What we saw
 
-<table width="100%"><tr></tr><tr><td>
+Sit next to the participant, ask them to think aloud and do not intervene. One row per moment.
 
-**Guidance.** Write one row per finding, with at least one row. Keep three things apart: what you
-**saw** the person do (behaviour), what you **think** it means (interpretation), and what you are
-**not sure** of (uncertainty).
+**Participant A**
 
-**Example of one row:** Saw: she stopped at "3 places left" and asked whether a child needs a place
-of its own. Think: "places" does not say that each person needs one. Not sure: whether other people
-would ask; we watched one person.
-
-</td></tr></table>
-
-| # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
+| # | Behaviour (what we saw) | Interpretation (what we think it means) | Uncertainty (what we are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | Opens the home page, sees the hero button "Rooms" and a card "Rooms" (Room Durme) with "Book a time slot", and clicks that | The card is the direct way to book | "Rooms" appears three times (menu, hero button, card); it was not clear at first which was the faster way |
+| 2 | Lands on Room Durme, scrolls a little to the form and picks "Thursday 17 December, 10:00" | The list of times is the first step; "Full" on 14:00 shows that it cannot be chosen | None |
+| 3 | Fills in name and e-mail with made-up values and skips the optional note | The "practice project" text says made-up details are fine | The "practice project" text was only noticed after filling in the fields, because it sits near the button |
+| 4 | Clicks "Book this slot"; the confirmation page loads after about 2 seconds | The booking is saved | Nothing showed that the form was sending during those 2 seconds |
+| 5 | Reads the confirmation: room, time and place | Done, the slot is theirs | The summary showed no booking reference, no next step, and not which e-mail address the booking is under |
+
+Result: confirmation reached, in about 2 minutes from the home page, without help.
+
+**Participant B** (same task, new version). Fill in one row per moment after the test.
+
+| # | Behaviour (what we saw) | Interpretation (what we think it means) | Uncertainty (what we are not sure of) |
+| --- | --- | --- | --- |
+| 1 | Fill in after the test | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+
+Result for B: confirmation reached yes or no, time, help needed yes or no. Was the problem from A gone: yes, no or partly.
 
 ## What we changed, and the retest
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** For each finding, say whether you fixed it, and why. For each fix, say what you
-changed and name the pull request that made the change by its number, for example #21. That pull
-request changes the site's code and is merged after the test. Copy the four lines below for each
-further finding.
-
-In the second round, add a line that starts with **Retest:** and gives the date, who tried the same
-task again, and what happened.
-
-**Example:** "Places" was unclear. Fixed in pull request #21: each event now says "3 seats left, one
-per person". Retest on 13 May 2026 with a second fellow learner: he reserved two seats for himself
-and a child without asking.
-
-</td></tr></table>
-
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding 5 (no reference, no next step):** fixed in pull request #14. The confirmation page now shows a booking number and says that the booking is under the name and e-mail address entered, that we do not show those details and send no confirmation e-mail, so the person keeps the number and comes at the time shown. The name and e-mail stay off the page on purpose: the link can be shared.
+- **Finding 4 (no sign of sending):** not fixed. The button already changes to "Saving your booking…"; we do not know whether it was seen, so we first test with a slow connection.
+- **Finding 1 ("Rooms" three times):** not fixed. It is a choice of wording for the team, and it did not block anyone.
+- **Retest:** to be written after participant B: date, who tried the task again and what happened.
 
 ## The release check
 
-<table width="100%"><tr></tr><tr><td>
+Done on the live site, commit d3ae9a8, at 390 × 844 px, keyboard only (Tab, Shift+Tab, Enter, Space), in the built-in browser of the Claude desktop app, 1 December 2026.
 
-**Guidance.** Write the release check before the site goes live. The three lines below are enough.
-Do both of your user tasks on one device and browser, then with the keyboard only and at phone
-width. The decision is one of three: release, release with a named follow-up, or hold. In the first
-round, write "Not run yet" on each line.
-
-**Example:** Device and browser: a laptop with Chrome and a phone with its own browser. Keyboard only
-and phone width: both tasks completed; the focus ring on the "Reserve my seat" button was hard to
-see, and we fixed it. Decision: release, with one follow-up: a test with a screen reader on a phone.
-
-</td></tr></table>
-
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Device and browser:** a phone-width window (390 px) in the built-in browser of the Claude desktop app; laptop with Chrome for participant A.
+- **What we found with the keyboard only, and at phone width:**
+  - The room page does not scroll sideways at 390 px.
+  - The tab order is logical: skip link, logo, menu links, breadcrumb, time slots, name, e-mail, note, "Book this slot". The hidden spam-trap field is skipped.
+  - Every focused element shows a visible 3 px outline; links and fields are at least 44 px high.
+  - The empty form shows an error summary ("Your booking was not saved. Check the 3 fields marked below.") with a link to each field, and focus moves to it.
+  - An error link puts focus on the group of time slots, not on its first radio button; one more Tab reaches it. Minor.
+  - The main menu has no entry for the activities page, which is not finished yet.
+  - A complete booking with the keyboard only is not done yet.
+- **Our decision:** not chosen yet. We choose after participant B: release if B reaches the confirmation without help and the problem from A is gone; release with a named follow-up if something small remains (for example the keyboard-only booking or the slow-connection test); hold if B gets stuck.
 
 ## Not tested yet
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what remains untested, which conditions you did not test, and what could go wrong
-because of it. One or two rows are enough.
-
-**Example:** A screen reader on a phone: a user who relies on one may not hear that an event is full.
-
-</td></tr></table>
-
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+| Screen reader (VoiceOver, NVDA) on the form and the error summary | A user of a screen reader may not hear which fields are wrong |
+| A slow connection (throttled 3G) | A user may press the button again, or think nothing happens, while the form is sending |
+| Safari and Firefox, and phones other than the one used | The form may look or behave differently there |
+| The activities page and its topic filter and shareable link | The second task has no test at all |
+| A complete booking with the keyboard only, and a slot taken by someone else in the meantime | A user without a mouse may get stuck, or see an error we have not looked at |
+| Widths other than 390 px, zoomed text (200%), dark mode and high-contrast settings | Text may overlap or be hard to read |
