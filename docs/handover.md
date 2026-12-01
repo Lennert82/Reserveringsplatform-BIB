@@ -33,10 +33,10 @@ Written by: Lennert.
 
 ## Left out, and in which order
 
-1. More time slots: the slots we made end on 17 December 2026. Without new ones, users find no free room after that date.
+1. More time slots: the slots we made end on 14 January 2027 (each room has them on its own weekday). Without new ones, users find no free room after that date.
 
 - **What does not work yet, or could break:** There is no way for a user to cancel or change a reservation, and no confirmation e-mail. The site has one admin account only. Backup and restore have not been tested.
-- **What to do about it:** Add time slots for later dates in `/admin` before 17 December 2026. Create a second admin account. Test a restore of the database before the site is used for real.
+- **What to do about it:** Add time slots for later dates in `/admin` before 14 January 2027. Create a second admin account. Test a restore of the database before the site is used for real.
 
 ## How you will know it works
 
