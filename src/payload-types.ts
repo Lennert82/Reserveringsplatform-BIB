@@ -225,7 +225,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example room-leie. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   intro?: string | null;
@@ -255,7 +255,7 @@ export interface Clinic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example room-leie. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
@@ -311,7 +311,7 @@ export interface TimeSlot {
 export interface Booking {
   id: number;
   /**
-   * The clinic time slot this booking is for.
+   * The room's time slot this booking is for.
    */
   timeSlot: number | TimeSlot;
   name: string;
@@ -365,7 +365,7 @@ export interface Topic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example room-leie. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   description?: string | null;
@@ -385,7 +385,7 @@ export interface Activity {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example room-leie. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   kind: 'lecture' | 'tutoring' | 'workshop' | 'book-club';
@@ -737,7 +737,7 @@ export interface SiteFact {
    */
   pricingRule: string;
   /**
-   * Where the clinic is. Shown on the Contact page and on the clinic page.
+   * Where the library is. Shown on the Contact page and on each room's page.
    */
   place: string;
   /**

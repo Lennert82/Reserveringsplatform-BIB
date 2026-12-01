@@ -1,6 +1,6 @@
-// The repair clinic's list page, where the menu's "Repair clinic" link goes. It lists every clinic
-// with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
-// explains what the clinic will be, instead of showing an empty page.
+// The rooms list page, where the menu's "Rooms" link goes. It lists every meeting room (the
+// `clinics` collection) with a link to its own page. Until an editor adds a room in /admin, it says so
+// instead of showing an empty page.
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
@@ -13,19 +13,19 @@ import config from '@/payload.config'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Boekenbrug',
-  description: 'Book a time slot at Boekenbrug and bring your own stuff to study.',
+  title: 'Rooms',
+  description: 'Choose a meeting room at Boekenbrug and reserve it for one hour for your group.',
 }
 
 export default async function ClinicsPage() {
   const payload = await getPayload({ config })
-  // Newest first: the clinic added last is usually the one that is on now.
+  // Newest first: the room added last comes first.
   const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 20 })).docs
 
   return (
     <div className="pb-6">
       <PageTitle
-        title="Boekenbrug"
+        title="Rooms"
         intro="Choose a room and book an hour for your group."
       />
       {clinics.length === 0 ? (
