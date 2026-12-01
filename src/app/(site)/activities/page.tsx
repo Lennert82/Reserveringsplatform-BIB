@@ -9,6 +9,7 @@ import { FramedCard } from '@/components/site/FramedCard'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { TopicLinks } from '@/components/site/TopicLinks'
+import { ACTIVITIES_PHOTO, activityPhoto } from '@/content/photos'
 import { KIND_LABEL, topicAddress, topicsOf } from '@/lib/activities'
 import { formatWhen } from '@/lib/format'
 import config from '@/payload.config'
@@ -47,6 +48,8 @@ export default async function ActivitiesPage({ searchParams }: Props) {
         title="Activities"
         intro="Lectures, tutoring, workshops and book clubs at Boekenbrug. Choose a topic to see only what fits."
         tone="purple"
+        image={ACTIVITIES_PHOTO}
+        imageAccent="purple"
       />
 
       <nav aria-label="Topics" className="mb-block grid max-w-3xl gap-3">
@@ -92,7 +95,14 @@ export default async function ActivitiesPage({ searchParams }: Props) {
           <ul className="grid gap-block">
             {activities.map((activity) => (
               <li key={activity.id} className="grid">
-                <FramedCard title={activity.title} href={`/activities/${activity.slug}`} accent="purple" headingLevel="h3">
+                {/* alt="": the photo only decorates the card; the title and text next to it say everything. */}
+                <FramedCard
+                  title={activity.title}
+                  href={`/activities/${activity.slug}`}
+                  image={{ src: activityPhoto(activity.kind).src, alt: '' }}
+                  accent="purple"
+                  headingLevel="h3"
+                >
                   <p className="font-semibold">
                     {KIND_LABEL[activity.kind]}, {formatWhen(activity)}
                   </p>

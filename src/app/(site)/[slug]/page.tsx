@@ -1,9 +1,10 @@
 // The plain pages: About and Privacy (and any page an editor adds), one page file for all. The part of
 // the address after the slash (the slug, for example "about") picks the record in the Pages collection;
 // editors write the text in /admin. An address with no page behind it shows the "not found" page.
-// Contact has its own page file (contact/page.tsx), because it also shows the e-mail address and place.
+// The About page also ends with the photo credits. Contact has its own page file (contact/page.tsx), because it also shows the e-mail address and place.
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
+import { PhotoCredits } from '@/components/site/PhotoCredits'
 import { PlainPage } from '@/components/site/PlainPage'
 import { findPage, pageMetadata } from '@/lib/pages'
 
@@ -22,5 +23,11 @@ export default async function PlainPageRoute({ params }: Props) {
   if (slug === 'home') permanentRedirect('/')
   const page = await findPage(slug)
   if (!page) notFound()
-  return <PlainPage page={page} />
+  return (
+    <>
+      <PlainPage page={page} />
+      {/* The About page ends with the credits of the photos (src/content/photos.ts). */}
+      {slug === 'about' && <PhotoCredits />}
+    </>
+  )
 }
