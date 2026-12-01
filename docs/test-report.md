@@ -70,12 +70,22 @@ Done on the live site on 1 December 2026. The first part ran on commit d3ae9a8, 
   - The keyboard-only booking was not repeated at 390 px wide.
 - **Our decision:** release with a named follow-up. Participant B reached the confirmation without help, the problem from A is gone, and a booking with the keyboard only works. The follow-up is a test with a screen reader on the booking form.
 
+## The activities page (task 2), checked on 1 December 2026
+
+These checks were done by the team with an AI assistant, on the live site after pull request #15, with no test participant. They are a check by the team, not a usability test.
+
+| What we did | What we saw |
+| --- | --- |
+| Opened `/activities`, `/activities` with a topic chosen, and one activity's page in a window 390 px wide | No page scrolls sideways (R7 for task 2) |
+| Only the keyboard: Tab through the page, then Enter on the topic "Digital skills" | Every control is reached in a sensible order, a visible outline shows the focus, and the list shows "2 on Digital skills" with the topic in the address (R6 for task 2) |
+| Opened the address with the topic in a new load | The same list of 2 activities (R4) |
+
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
 | Screen reader (VoiceOver, NVDA) on the form and the error summary | A user of a screen reader may not hear which fields are wrong |
 | Safari and Firefox, and phones other than the one used | The form may look or behave differently there |
-| The activities page and its topic filter and shareable link | The second task has no test at all |
+| The activities page with a screen reader, and with a real phone or touch screen | A user of a screen reader or a touch screen may meet a problem we have not seen |
 | A booking with the keyboard only at 390 px wide, and a slot taken by someone else in the meantime | A user on a phone with a keyboard may get stuck, or see an error we have not looked at |
 | Widths other than 390 px, zoomed text (200%), dark mode and high-contrast settings | Text may overlap or be hard to read |
