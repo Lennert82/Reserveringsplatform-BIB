@@ -33,11 +33,10 @@ Written by: Lennert.
 
 ## Left out, and in which order
 
-1. The activities page (task 2): the list of lectures and tutoring sessions with a topic filter and a link to share it. Without it users cannot find what the library offers on a topic; the address `/activities` shows "not found".
-2. More time slots: the slots we made end on 17 December 2026. Without new ones, users find no free room after that date.
+1. More time slots: the slots we made end on 17 December 2026. Without new ones, users find no free room after that date.
 
-- **What does not work yet, or could break:** `/activities` does not exist yet. There is no way for a user to cancel or change a reservation, and no confirmation e-mail. The site has one admin account only. Backup and restore have not been tested.
-- **What to do about it:** Build the activities page next. Add time slots for later dates in `/admin` before 17 December 2026. Create a second admin account. Test a restore of the database before the site is used for real.
+- **What does not work yet, or could break:** There is no way for a user to cancel or change a reservation, and no confirmation e-mail. The site has one admin account only. Backup and restore have not been tested.
+- **What to do about it:** Add time slots for later dates in `/admin` before 17 December 2026. Create a second admin account. Test a restore of the database before the site is used for real.
 
 ## How you will know it works
 
