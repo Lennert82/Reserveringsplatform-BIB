@@ -17,8 +17,8 @@ record. Both are written in `src/course-check.config.ts`, where the course's che
 | Rooms: name, day, opening hours, number of seats, a short description | Which room fits my group, and on which day is it open? | Made up by the team, because Boekenbrug is a fictional library | Desk staff, in `/admin` | Home, the rooms list, each room's page | written |
 | Time slots: one fixed hour of a room on one date, and how many groups it takes | Which hours are still free? | Made up by the team; each slot takes one group | Desk staff, in `/admin` | Each room's page | written for 15, 16 and 17 December 2026; later dates still to add |
 | Bookings: name, e-mail address and an optional note | Is my reservation saved? | Created by users through the reservation form | Nobody edits them; desk staff read them in `/admin` | The confirmation page | written |
-| Activities: title, kind, day, time, a short description | What does the library offer, and when? | Made up by the team | Desk staff, in `/admin` | The activities list and each activity's page | written in `/admin`; the page is not built yet |
-| Topics: name and a short description | What is there on a topic I care about? | Made up by the team | Desk staff, in `/admin` | The activities list, each topic's filtered list | written in `/admin`; the page is not built yet |
+| Activities: title, kind, day, time, a short description | What does the library offer, and when? | Made up by the team | Desk staff, in `/admin` | The activities list and each activity's page | written in `/admin`; shown on the live activities pages |
+| Topics: name and a short description | What is there on a topic I care about? | Made up by the team | Desk staff, in `/admin` | The activities list, each topic's filtered list | written in `/admin`; shown on the live activities pages |
 | Plain pages: About, How it works, Room rules, Questions and answers, Contact, Privacy | How does this work, and what do I agree to? | Written by the team, checked against what the site does | The team's content-model pair, in `/admin` | The page of the same name | written |
 
 ## Content model
@@ -43,7 +43,7 @@ The drawing above was made on a computer, not on paper.
 | Time slots and bookings | One-to-many: a time slot has bookings, and each booking is for one time slot |
 | Activities and topics | Many-to-many: an activity has one or more topics, and a topic has many activities |
 
-- **Our many-to-many:** Activities and topics. The activity's page lists its topics, and each topic's list shows its activities. These pages belong to task 2 and are not built yet, so right now the relation is only visible in `/admin` and in the course check's team section.
+- **Our many-to-many:** Activities and topics. The activity's page lists its topics, and each topic's list shows its activities. These pages belong to task 2: an activity's page links to each of its topics, and a topic's link opens the list of its activities.
 - **Our drawing:** `![Our content model](content-model.png)`, shown above.
 
 ## Sitemap
@@ -53,7 +53,8 @@ The drawing above was made on a computer, not on paper.
 | Home | `/` | Says what Boekenbrug is and shows a room to reserve | Rooms, About, Contact |
 | Rooms | `/rooms` | Lists the three meeting rooms | Each room's page |
 | A room | `/rooms/<slug>` | Shows one room, its free hours and the reservation form | The confirmation page |
-| Activities | `/activities` | Task 2: lists lectures and tutoring and filters them by topic. Not built yet. | Each activity |
+| Activities | `/activities` | Task 2: lists the activities and filters them by topic; the topic is kept in the address (`/activities?topic=<slug>`) | Each activity |
+| An activity | `/activities/<slug>` | Shows one activity and its topics | The list of each topic |
 | About | `/about` | Says who we are and links to the other information pages | How it works, Room rules, Questions and answers |
 | How it works | `/how-it-works` | Explains reserving a room in four steps | Privacy, Rooms |
 | Room rules | `/room-rules` | Says what a group may and may not do in a room | Contact |
@@ -68,7 +69,7 @@ The drawing above was made on a computer, not on paper.
 
 ## Navigation labels
 
-- **The words in our main menu:** Home, Rooms, About, Contact. An "Activities" link will join them when the activities page exists.
+- **The words in our main menu:** Home, Rooms, Activities, About, Contact.
 - **Why users will understand these words:** "Rooms" is what a student asks the desk for ("is there a room free?"), and it opens the page where the task starts. "About" and "Contact" are the words users expect for who we are and how to reach us. The three information pages are reached from About, and the privacy page from the footer and from the reservation form.
 
 ## Each user task, step by step
@@ -81,7 +82,7 @@ The drawing above was made on a computer, not on paper.
 4. The user chooses an hour and fills in "Your name" and "Your e-mail address". "Note" is optional.
 5. The user chooses **Book this slot**. The confirmation page says: "Your booking is saved." and that this is a practice project. If the hour was taken in the meantime, the form comes back with a message that the slot is full and nothing is saved.
 
-**Task 2:** Find the lectures and tutoring sessions on one topic and share the list. This task is not built yet; these are the steps we are building towards.
+**Task 2:** Find the lectures and tutoring sessions on one topic and share the list. These are the steps on the live site.
 
 1. On the home page, the user chooses "Activities" in the menu.
 2. The activities list shows every activity with its title and topics. The user chooses a topic.
