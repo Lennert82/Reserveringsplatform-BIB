@@ -58,7 +58,7 @@ Result for B: confirmation reached: yes. Time: not noted, the session started at
 
 Done on the live site on 1 December 2026. The first part ran on commit d3ae9a8, before the fix of pull request #14; the keyboard-only booking ran on the live site after that fix. The fix only changed the confirmation page.
 
-- **Device and browser:** a 390 × 844 px window in the built-in browser of the Claude desktop app, keyboard only (Tab, Shift+Tab, Enter, Space), for the first part. A laptop with Chrome, at normal width, for the keyboard-only booking. The two participants used a laptop with Chrome.
+- **Device and browser:** a 390 × 844 px window in the built-in browser of the Claude desktop app, keyboard only (Tab, Shift+Tab, Enter, Space), for the first part. A laptop with Chrome, at normal width, for the keyboard-only booking. The two participants used a laptop with Chrome. Task 2 (the activities page) was done on a laptop with Chrome, keyboard only, and at phone width in a 390 px wide frame in the same browser.
 - **What we found with the keyboard only, and at phone width:**
   - The room page does not scroll sideways at 390 px.
   - The tab order is logical: skip link, logo, menu links, breadcrumb, time slots, name, e-mail, note, "Book this slot". The hidden spam-trap field is skipped.
@@ -66,9 +66,9 @@ Done on the live site on 1 December 2026. The first part ran on commit d3ae9a8, 
   - The empty form shows an error summary ("Your booking was not saved. Check the 3 fields marked below.") with a link to each field, and focus moves to it.
   - An error link puts focus on the group of time slots, not on its first radio button; one more Tab reaches it. Minor.
   - A complete booking with the keyboard only works: the free slot (15:00) was chosen with Space, name and e-mail were typed after Tab, and Enter on "Book this slot" saved the booking (booking number 5). Nothing blocked the path. After saving, the keyboard focus is back at the top of the page, not on the confirmation. Minor.
-  - The main menu has no entry for the activities page, which is not finished yet.
+  - The main menu now has an "Activities" link, because task 2 is live; the activities page itself was checked in the section below.
   - The keyboard-only booking was not repeated at 390 px wide.
-- **Our decision:** release with a named follow-up. Participant B reached the confirmation without help, the problem from A is gone, and a booking with the keyboard only works. The follow-up is a test with a screen reader on the booking form.
+- **Our decision:** release with a named follow-up. Participant B reached the confirmation without help, the problem from A is gone, and a booking with the keyboard only works. Task 2 passed the same two checks, keyboard only and phone width (section below). The follow-up is a test with a screen reader on the booking form.
 
 ## The activities page (task 2), checked on 1 December 2026
 
