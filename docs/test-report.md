@@ -9,10 +9,10 @@ Written by: Martijn (with an AI assistant). Round 1 (participant A) and round 2 
 
 | | Participant A (round 1) | Participant B (round 2, after the fix) |
 | --- | --- | --- |
-| Who took part | Sandra, mother of Martijn | Jens, father of Martijn |
+| Who took part | Sandra, mother of Martijn; she had never seen the site and got no help | Jens, father of Martijn; he had never seen the site and got no help |
 | Device and browser | Laptop, Chrome | Laptop, Chrome |
 | Place and date | 1 December 2026, about 14:25 | 1 December 2026, about 14:55 |
-| Version of the site | Commit d3ae9a8 | Commit d59c077 |
+| Version of the site | Commit d3ae9a8 | Commit d59c077 (pull request #14 merged) |
 
 - **Task (A):** "Reserve a meeting room for your group on Thursday 17 December at 10:00." Use made-up details; the site says it is a practice project. Do not say where to click.
 - **Task (B):** the same words, but with 11:00 instead of 10:00, because the booking of A took the 10:00 slot (each slot has one place).
@@ -21,7 +21,7 @@ Written by: Martijn (with an AI assistant). Round 1 (participant A) and round 2 
 
 ## What we saw
 
-The participant thinks aloud and we do not intervene. One row per moment.
+We sat next to the participant, asked them to think aloud and did not intervene. One row per moment.
 
 **Participant A**
 
@@ -56,7 +56,7 @@ Result for B: confirmation reached: yes. Time: not noted, the session started at
 
 ## The release check
 
-Done on the live site on 1 December 2026. The first part ran on commit d3ae9a8, before the fix of pull request #14; the keyboard-only booking ran on the live site after that fix.
+Done on the live site on 1 December 2026. The first part ran on commit d3ae9a8, before the fix of pull request #14; the keyboard-only booking ran on the live site after that fix. The fix only changed the confirmation page.
 
 - **Device and browser:** a 390 × 844 px window in the built-in browser of the Claude desktop app, keyboard only (Tab, Shift+Tab, Enter, Space), for the first part. A laptop with Chrome, at normal width, for the keyboard-only booking. The two participants used a laptop with Chrome.
 - **What we found with the keyboard only, and at phone width:**
