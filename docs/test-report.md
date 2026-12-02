@@ -3,7 +3,7 @@
 Boekenbrug room booking. What we learned by watching people use the site. It is read by whoever decides
 whether the site can go live, and later by whoever improves it.
 
-Written by: Martijn (with an AI assistant). Round 1 (participant A) and round 2 (participant B, after the fix) are done.
+Written by: Martijn (with an AI assistant). Round 1 (participant A) and round 2 (participant B, after the fix) are done. Round 3 is a quick test of a teammate's test person, about finding the activities.
 
 ## What was tested, and how
 
@@ -47,11 +47,22 @@ Result: confirmation reached, in about 2 minutes from the home page, without hel
 
 Result for B: confirmation reached: yes. Time: not noted, the session started at about 14:55. Help needed: no. Was the problem from A gone: yes (the page now shows a booking number and says what to do next).
 
+## Round 3: finding the activities (reported by teammate Barre)
+
+A test person of teammate Barre, who did not know the site, tried it quickly and needed 41 seconds. This was reported to the team in the group chat; it is not a full session like rounds 1 and 2, so we noted only what was reported.
+
+| # | Behaviour (what we saw) | Interpretation (what we think it means) | Uncertainty (what we are not sure of) |
+| --- | --- | --- | --- |
+| 1 | At the start the person had trouble finding the activities | The home page did not mention them; "Activities" was only in the menu bar at the top | We do not know the exact task, or which page the person looked at first |
+
+- **Change:** pull request #17. The home page now has two buttons, "Reserve a room" and "Find an activity", and two cards: one for the rooms and one for the activities, with a button for each topic. The earlier "Rooms" button and "Rooms" card that said the same thing are gone, which also removes finding 1 of rounds 1 and 2.
+- **Retest:** not done yet. We did not watch anyone use the new home page.
+
 ## What we changed, and the retest
 
 - **Finding 5 (no reference, no next step):** fixed in pull request #14. The confirmation page now shows a booking number and says that the booking is under the name and e-mail address entered, that we do not show those details and send no confirmation e-mail, so the person keeps the number and comes at the time shown. The name and e-mail stay off the page on purpose: the link can be shared.
 - **Finding 4 (no sign of sending):** not fixed. The button already changes to "Saving your booking…"; participant B also did not notice it, because the page loaded too fast. We leave it as it is.
-- **Finding 1 ("Rooms" three times):** not fixed. It is a choice of wording for the team, and it did not block anyone. Participant B saw it again but was not blocked.
+- **Finding 1 ("Rooms" three times):** not fixed in round 2: it did not block anyone. It is fixed later in pull request #17 (see round 3).
 - **Retest:** 1 December 2026. Participant B tried the same task (with 11:00) on the new version and reached the confirmation without help. The booking number was shown and the problem from A was gone.
 
 ## The release check

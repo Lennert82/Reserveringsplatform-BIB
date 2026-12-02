@@ -80,5 +80,5 @@ The menu has four short links, so on a phone they wrap onto a second row instead
 
 ## What makes it our own
 
-- **What differs from the starter:** The words and the topic (rooms of a library instead of a bicycle clinic), the site's name, the pictures (the bicycle photo is gone), the header icon, the map on the Contact page, and the extra pages (How it works, Room rules, Questions and answers). The colours, the font and the layout are the starter's: we did not restyle them.
+- **What differs from the starter:** The words and the topic (rooms of a library instead of a bicycle clinic), the site's name, the pictures (the bicycle photo is gone; the site now has photos of empty rooms with open licences, credited on the About page), the header icon, the map on the Contact page, and the extra pages (How it works, Room rules, Questions and answers). The colours, the font and the layout are the starter's: we did not restyle them.
 - **What we kept from the starter, and why it fits our users:** The palette, the font, the layout and the form behaviour, because they already meet the contrast, keyboard and phone-width rules we checked, and our users need a plain, fast reservation form more than a new look. A design of our own, beyond the words and the topic, is not made yet.

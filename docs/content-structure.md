@@ -50,7 +50,7 @@ The drawing above was made on a computer, not on paper.
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| Home | `/` | Says what Boekenbrug is and shows a room to reserve | Rooms, About, Contact |
+| Home | `/` | Says what Boekenbrug is and offers the two tasks: reserve a room and find an activity | Rooms, Activities, About, Contact |
 | Rooms | `/rooms` | Lists the three meeting rooms | Each room's page |
 | A room | `/rooms/<slug>` | Shows one room, its free hours and the reservation form | The confirmation page |
 | Activities | `/activities` | Task 2: lists the activities and filters them by topic; the topic is kept in the address (`/activities?topic=<slug>`) | Each activity |
