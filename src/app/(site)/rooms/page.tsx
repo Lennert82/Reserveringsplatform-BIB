@@ -7,6 +7,7 @@ import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
+import { DEFAULT_ROOM_PHOTO, roomPhoto } from '@/content/photos'
 import { formatWhen } from '@/lib/format'
 import config from '@/payload.config'
 
@@ -27,6 +28,7 @@ export default async function ClinicsPage() {
       <PageTitle
         title="Rooms"
         intro="Choose a room and book an hour for your group."
+        image={DEFAULT_ROOM_PHOTO}
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
@@ -37,7 +39,14 @@ export default async function ClinicsPage() {
         <ul className="grid max-w-3xl gap-block">
           {clinics.map((clinic) => (
             <li key={clinic.id} className="grid">
-              <FramedCard title={clinic.name} href={`/rooms/${clinic.slug}`} accent="coral" headingLevel="h2">
+              {/* alt="": the photo only decorates the card; the room's name and text next to it say everything. */}
+              <FramedCard
+                title={clinic.name}
+                href={`/rooms/${clinic.slug}`}
+                image={{ src: roomPhoto(clinic.slug).src, alt: '' }}
+                accent="coral"
+                headingLevel="h2"
+              >
                 <p className="font-semibold">{formatWhen(clinic)}</p>
                 <p>{clinic.summary}</p>
                 <ButtonLink href={`/rooms/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>

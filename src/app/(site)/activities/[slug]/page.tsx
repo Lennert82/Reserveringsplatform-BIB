@@ -9,6 +9,7 @@ import { ButtonLink } from '@/components/site/ButtonLink'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
 import { TopicLinks } from '@/components/site/TopicLinks'
+import { activityPhoto } from '@/content/photos'
 import { KIND_LABEL, topicsOf } from '@/lib/activities'
 import { formatWhen } from '@/lib/format'
 import config from '@/payload.config'
@@ -38,7 +39,14 @@ export default async function ActivityPage({ params }: Props) {
   return (
     <div className="pb-6">
       <ParentLink href="/activities" label="Activities" current={activity.title} />
-      <PageTitle title={activity.title} intro={activity.summary} tone="purple" className="mt-4 sm:mt-4" />
+      <PageTitle
+        title={activity.title}
+        intro={activity.summary}
+        tone="purple"
+        image={activityPhoto(activity.kind)}
+        imageAccent="purple"
+        className="mt-4 sm:mt-4"
+      />
       <div className="grid max-w-3xl gap-block">
         <section aria-labelledby="details" className="framed grid gap-4 p-6 offset-purple">
           <h2 id="details" className="text-xl">At a glance</h2>

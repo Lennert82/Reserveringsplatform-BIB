@@ -14,6 +14,7 @@ import { BookingForm } from '@/components/site/BookingForm'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
+import { roomPhoto } from '@/content/photos'
 import { formatSlotTime, formatWhen } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
@@ -91,6 +92,7 @@ export default async function ClinicPage({ params }: Props) {
       <PageTitle
         title={clinic.name}
         intro="Choose an hour and book it here for your group."
+        image={roomPhoto(clinic.slug)}
         className="mt-3 sm:mt-4"
       />
 
