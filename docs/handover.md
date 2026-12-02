@@ -52,6 +52,8 @@ How to run, change and deploy the site safely:
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
   with its preview and its AI note. Its author waits for the starter's checks, reads what they say,
   and merges it into `main`.
+- **Two exceptions:** two small code changes went straight to `main` without a pull request: `a052bf6` (a link to the privacy page on the booking form) and `6780197` (the home page text in the seed). Every other code change went through a pull request.
+- **Photos:** the site's photos are files in `public/images`, not records in `/admin`; their credits are in `src/content/photos.ts` and on the About page.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
   build runs. A revert leaves the database as it is: a migration that has already run stays.
