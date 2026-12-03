@@ -19,3 +19,8 @@ export function topicsOf(activity: Pick<Activity, 'topics'>): Topic[] {
 export function topicAddress(topic: Pick<Topic, 'slug'>): string {
   return `/activities?topic=${encodeURIComponent(topic.slug)}`
 }
+
+/** The address of one topic's own page: it lists the activities on the topic, and each of them links back. */
+export function topicPageAddress(topic: Pick<Topic, 'slug'>): string {
+  return `/topics/${encodeURIComponent(topic.slug)}`
+}
