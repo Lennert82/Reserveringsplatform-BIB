@@ -41,7 +41,7 @@ export default async function ActivitiesPage({ searchParams }: Props) {
     <div className="pb-6">
       <PageTitle
         title="Activities"
-        intro="Lectures, tutoring, workshops and book clubs at Boekenbrug. Choose a topic to see only what fits."
+        intro="Lectures, tutoring, workshops and book clubs at Boekenbrug. Choose a topic to see only what fits. The link keeps your topic, so you can share it."
         tone="purple"
         image={ACTIVITIES_PHOTO}
         imageAccent="purple"
