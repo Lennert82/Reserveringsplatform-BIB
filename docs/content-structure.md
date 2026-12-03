@@ -1,5 +1,3 @@
-For teams; a learner working alone can delete this file.
-
 # Content and structure
 
 What content the Boekenbrug site holds and how it is organised. It is read by everyone who adds a page

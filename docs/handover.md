@@ -23,7 +23,7 @@ Written by: Lennert.
 | Content | Content model and data | One admin account in `/admin` | 30 November 2026: rooms, time slots, topics, activities and three pages were created and read back on the live site |
 | Access | Releases and repository | One admin account in `/admin`; GitHub and Vercel through their own accounts | 30 November 2026: logged in to `/admin` |
 | Updates | Releases and repository | The team members who can merge on GitHub | 30 November 2026: two pull requests merged and live |
-| Monitoring | Research and testing | Whoever has access to the Vercel project | 30 November 2026: the analytics script was found on the live Contact page; the numbers have not been read yet |
+| Monitoring | Research and testing | Whoever has access to the Vercel project | 30 November 2026: the analytics script was found on the live Contact page; on 3 December 2026 the page views (home, rooms, activities and the booking confirmation page) were read in Vercel Web Analytics |
 | Backup and restore | Releases and repository | Whoever has access to the Neon project through Vercel | Not tested yet |
 | Ownership | Releases and repository | Lennert, as owner of the repository and the Vercel team | Not tested yet |
 
@@ -33,7 +33,15 @@ Written by: Lennert.
 
 ## Left out, and in which order
 
-1. More time slots: the slots we made end on 14 January 2027 (each room has them on its own weekday). Without new ones, users find no free room after that date.
+1. More time slots: the slots we made end on 14 January 2027 (each room has them on its own weekday). Without new ones, users find no free room after that date. Users lose the most here, because task 1 stops working.
+2. A test of the whole room reservation at 390 px, keyboard only (requirement R7 is "not yet" until then): without it we do not know that a phone user can finish task 1.
+3. A retest of the new home page with one person who has not seen the site (round 3 of the test report): the change was made from one report only.
+4. A test with a screen reader on the reservation form, the error summary and the activities page: a user of a screen reader may not hear which fields are wrong.
+5. Cancelling or changing a reservation (not in this version, see the brief): needs a way to prove who made it. Look at it again if a reservation has to be undone more than once.
+6. A confirmation e-mail and reminders: the site sends none, so a user must keep the booking number. Look at it again if many booked rooms stay empty.
+7. Signing up for a lecture or tutoring session (not in this version, see the brief): a second reservation system with its own rules.
+8. A clearer sign that the form is sending (finding 4 of the test report, not fixed): the button already says "Saving your booking…", and nobody was blocked.
+9. A second admin account and a tested restore of the database: today one account holds everything.
 
 - **What does not work yet, or could break:** There is no way for a user to cancel or change a reservation, and no confirmation e-mail. The site has one admin account only. Backup and restore have not been tested.
 - **What to do about it:** Add time slots for later dates in `/admin` before 14 January 2027. Create a second admin account. Test a restore of the database before the site is used for real.

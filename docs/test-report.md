@@ -3,13 +3,13 @@
 Boekenbrug room booking. What we learned by watching people use the site. It is read by whoever decides
 whether the site can go live, and later by whoever improves it.
 
-Written by: Martijn (with an AI assistant). Round 1 (participant A) and round 2 (participant B, after the fix) are done. Round 3 is a quick test of a teammate's test person, about finding the activities.
+Written by: Martijn (with an AI assistant). Round 1 (participant A) and round 2 (participant B, after the fix) are done. Round 3 is a test with a person outside the team, found by Barre, about finding the activities.
 
 ## What was tested, and how
 
 | | Participant A (round 1) | Participant B (round 2, after the fix) |
 | --- | --- | --- |
-| Who took part | Sandra, mother of Martijn; she had never seen the site and got no help | Jens, father of Martijn; he had never seen the site and got no help |
+| Who took part | An adult outside the team (a relative of a team member); she had never seen the site and got no help | An adult outside the team (a relative of a team member); he had never seen the site and got no help |
 | Device and browser | Laptop, Chrome | Laptop, Chrome |
 | Place and date | 1 December 2026, about 14:25 | 1 December 2026, about 14:55 |
 | Version of the site | Commit d3ae9a8 | Commit d59c077 (pull request #14 merged) |
@@ -47,9 +47,9 @@ Result: confirmation reached, in about 2 minutes from the home page, without hel
 
 Result for B: confirmation reached: yes. Time: not noted, the session started at about 14:55. Help needed: no. Was the problem from A gone: yes (the page now shows a booking number and says what to do next).
 
-## Round 3: finding the activities (reported by teammate Barre)
+## Round 3: finding the activities (a person outside the team, found by Barre)
 
-A test person of teammate Barre, who did not know the site, tried it quickly and needed 41 seconds. This was reported to the team in the group chat; it is not a full session like rounds 1 and 2, so we noted only what was reported.
+A person outside the team, found by Barre, who did not know the site, tried to find the activities and needed 41 seconds. Barre reported what happened to the team in the group chat, and we wrote down what he reported.
 
 | # | Behaviour (what we saw) | Interpretation (what we think it means) | Uncertainty (what we are not sure of) |
 | --- | --- | --- | --- |

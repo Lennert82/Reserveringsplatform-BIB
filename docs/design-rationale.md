@@ -1,5 +1,3 @@
-For teams; a learner working alone can delete this file.
-
 # Design rationale
 
 Why the Boekenbrug site looks and behaves the way it does. It is read by whoever changes the design
@@ -49,9 +47,11 @@ All of these are above 4.5 : 1, the level web.dev calls "good" for normal text. 
 | Home | One column: the menu on top, then the hero with its title, one sentence and the buttons, then the rooms | The hero is split in two columns |
 | Rooms | One column: each room is a card with its day, hours, description and the button "Book a time slot" | The same list, with a reading width of about 48 rem, so lines stay short |
 | A room | One column: the "At a glance" box first, then the room text, then the reservation form. The time slots are one under the other | The "At a glance" box moves to the right, next to the text and the form. The time slots sit in two columns |
+| Activities | One column: the topic filter, then the activities one under the other | The same single column, with a reading width of about 48 rem |
+| An activity | One column: the title, the details and the topics as links | The same single column |
 | The information pages | One column of text | One column of text, with a reading width of about 68 letters |
 
-The menu has four short links, so on a phone they wrap onto a second row instead of hiding behind a menu button. The CI's browser check opens every page at both widths and fails when a page scrolls sideways.
+The menu has five short links, so on a phone they wrap onto a second row instead of hiding behind a menu button. The CI's browser check opens every page at both widths and fails when a page scrolls sideways.
 
 ## The principles we applied
 
@@ -77,6 +77,18 @@ The menu has four short links, so on a phone they wrap onto a second row instead
 | Failed | A box "Not confirmed": "We could not reach the server, so we cannot say whether your booking was saved", with the advice to check the connection and press "Book this slot" again |
 | Repeated | Sending the same form again (for example after a lost answer) returns the same booking and does not book twice, as the "Not confirmed" notice says |
 | Saved | The confirmation page "Booking confirmation": "Your booking is saved." with the note that this is a practice project |
+
+**Form:** The topic filter, on the activities page (`/activities`)
+
+| State | What the user sees |
+| --- | --- |
+| Empty | One list of topics and the button to show the activities; nothing is required, and "all topics" is the default |
+| Pending | The page reloads with the topic in the address; there is no separate waiting state because the filter is a plain form sent with GET |
+| Invalid | Cannot happen: an address with a topic that does not exist shows all activities |
+| Full | Cannot happen: the filter refuses nothing |
+| Failed | Cannot happen in the form itself: if the page does not load, the browser shows its own error, and the address with the topic still works when the user tries again |
+| Repeated | Sending the same filter twice shows the same list |
+| Saved | Nothing is saved: the list shows "N on <topic>" and the address can be shared |
 
 ## What makes it our own
 

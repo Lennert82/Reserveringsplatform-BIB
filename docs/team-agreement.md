@@ -1,5 +1,7 @@
 # Team agreement
 
+Written by: Lennert, with the whole team.
+
 How your team works together. Every member reads it at the start, and you read it again when something goes wrong.
 
 ## Members, roles and pairs

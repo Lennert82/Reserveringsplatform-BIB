@@ -18,13 +18,13 @@ Whether the site measures how it is used, and with which tool. Its reader comes 
 
 - **We chose:** Vercel Web Analytics.
 - **What we installed, and where its settings are:** On 30 November 2026 we set NEXT_PUBLIC_ANALYTICS=vercel in the project's environment variables in Vercel (for Production) and pressed Enable on the project's Analytics tab, on the Hobby plan (see src/lib/analytics.ts). The code needed no change.
-- **How we checked that it does what we expected:** On 30 November 2026, after the new production build, we opened the live Contact page in a browser: the analytics script from @vercel/analytics was on the page (loaded from our own domain), the browser showed no cookies and nothing in local or session storage, and the script's web address sent no Set-Cookie header. We have not yet looked at the numbers in the Analytics tab. The Enable dialog on the Hobby plan listed 50,000 events a month and 30 days of history, and showed "No Custom Events", so on this plan we expect page views only, not filter_used and booking_saved.
+- **How we checked that it does what we expected:** On 30 November 2026, after the new production build, we opened the live Contact page in a browser: the analytics script from @vercel/analytics was on the page (loaded from our own domain), the browser showed no cookies and nothing in local or session storage, and the script's web address sent no Set-Cookie header. On 3 December 2026 we read the numbers from Vercel's Web Analytics (30 November to 3 December): the home page, the room page, the activities page and the booking confirmation page `/rooms/room-durme/booked` all had page views (the confirmation page 6 page views from 5 visitors), so the page views of our primary task arrive. The Enable dialog on the Hobby plan listed 50,000 events a month and 30 days of history, and showed "No Custom Events", so on this plan we expect page views only, not filter_used and booking_saved.
 - **Who took part in the decision:** Lennert proposed it, with an AI assistant looking up the facts below. The whole team (Lennert, Achiel, Jean, Martijn, Mauro and Barre) agreed on 27 November 2026.
 
 ## Why
 
 - **Why we chose it:** (1) The site already runs on Vercel, so we need no second account. (2) The starter already sends the two key steps once NEXT_PUBLIC_ANALYTICS is set (src/lib/analytics.ts), so no code is needed. (3) Vercel's pages say that Hobby teams include 50,000 events per month, that it is free within the limits, and that visitors are counted without third-party cookies, by a hash of the request.
-- **What this evidence cannot tell us:** How many events our site will have, and whether the numbers will be useful without custom events: the Enable dialog showed that our Hobby plan has none, so we will see which pages are visited but not whether the filter is used or a room is reserved. The Hobby plan was also seen in the dashboard on 30 November 2026.
+- **What this evidence cannot tell us:** How many events our site will have, and whether the numbers will be useful without custom events: the Enable dialog showed that our Hobby plan has none, so we see which pages are visited, and a reservation shows up only as a visit to the confirmation page, not as a separate event. The Hobby plan was also seen in the dashboard on 30 November 2026.
 
 ## Consequences
 
@@ -44,4 +44,4 @@ Whether the site measures how it is used, and with which tool. Its reader comes 
 
 ## Review when
 
-When we switch it on and see the first numbers, when the monthly limit is reached, or when the privacy page of the site changes.
+When the monthly limit is reached, or when the privacy page of the site changes.
