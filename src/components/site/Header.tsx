@@ -45,11 +45,11 @@ export async function Header() {
       >
         Skip to main content
       </a>
-      <header className="border-b border-line">
+      <header className="bg-ink text-canvas [--color-focus:var(--color-mint)]">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
           <Link
             href="/"
-            className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
+            className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-canvas no-underline"
           >
             <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
               <BookOpen aria-hidden="true" className="size-6" strokeWidth={2.25} />
