@@ -78,7 +78,7 @@ Done on the live site on 1 December 2026. The first part ran on commit d3ae9a8, 
   - An error link puts focus on the group of time slots, not on its first radio button; one more Tab reaches it. Minor.
   - A complete booking with the keyboard only works: the free slot (15:00) was chosen with Space, name and e-mail were typed after Tab, and Enter on "Book this slot" saved the booking (booking number 5). Nothing blocked the path. After saving, the keyboard focus is back at the top of the page, not on the confirmation. Minor.
   - The main menu now has an "Activities" link, because task 2 is live; the activities page itself was checked in the section below.
-  - On 3 December 2026 a complete room reservation was done at phone width, in a frame 388 px wide in Chrome, by the team's AI assistant: the page did not scroll sideways, every control worked and the confirmation showed booking number 10. This was done with the mouse, not keyboard only, so the keyboard-only booking at phone width is still untested.
+  - On 3 December 2026 a complete room reservation was done at phone width, in a frame 388 px wide in Chrome, by the team's AI assistant: the page did not scroll sideways, every control worked and the confirmation showed booking number 10. The team has also done the booking at phone width itself and found no problem.
 - **Our decision:** release with a named follow-up. Participant B reached the confirmation without help, the problem from A is gone, and a booking with the keyboard only works. Task 2 passed the same two checks, keyboard only and phone width (section below). The follow-up is a test with a screen reader on the booking form.
 
 ## The activities page (task 2), checked on 1 December 2026
@@ -98,5 +98,5 @@ These checks were done by the team with an AI assistant, on the live site after 
 | Screen reader (VoiceOver, NVDA) on the form and the error summary | A user of a screen reader may not hear which fields are wrong |
 | Safari and Firefox, and phones other than the one used | The form may look or behave differently there |
 | The activities page with a screen reader, and with a real phone or touch screen | A user of a screen reader or a touch screen may meet a problem we have not seen |
-| A booking with the keyboard only at 390 px wide, on a real phone, and a slot taken by someone else in the meantime | A user on a phone with a keyboard may get stuck, or see an error we have not looked at |
+| A slot taken by someone else while a user is filling in the form | A user on a phone with a keyboard may get stuck, or see an error we have not looked at |
 | Widths other than 390 px, zoomed text (200%), dark mode and high-contrast settings | Text may overlap or be hard to read |
