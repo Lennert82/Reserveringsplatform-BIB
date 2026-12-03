@@ -1,7 +1,3 @@
-// The activities list, /activities: task 2, "find a lecture or tutoring session on a topic". The topic
-// is chosen with links, so it works without JavaScript, and it is kept in the address
-// (/activities?topic=study-skills): copy the address and the person who opens it sees the same list.
-// The topic is only a filter on what the database holds; nothing is stored twice.
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
@@ -29,7 +25,6 @@ export default async function ActivitiesPage({ searchParams }: Props) {
   const slug = Array.isArray(asked) ? asked[0] : asked
 
   const topics = (await payload.find({ collection: 'topics', sort: 'name', depth: 0, limit: 100, joins: false })).docs
-  // The chosen topic, if the address names one that exists. A made-up topic never filters anything.
   const chosen = slug ? topics.find((topic) => topic.slug === slug) : undefined
 
   const activities = (

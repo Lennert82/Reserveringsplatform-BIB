@@ -1,6 +1,3 @@
-// One activity's page, /activities/<slug>. It shows the activity and its topics; each topic is a link
-// to the activities list for that topic, which lists this activity again. The way back from a topic to
-// its activities is that list (src/app/(site)/activities/page.tsx).
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -18,7 +15,6 @@ export const dynamic = 'force-dynamic'
 
 type Props = { params: Promise<{ slug: string }> }
 
-// cache(): the page and its browser-tab title ask for the same record once per visit.
 const findActivity = cache(async (slug: string) => {
   const payload = await getPayload({ config })
   const found = await payload.find({ collection: 'activities', where: { slug: { equals: slug } }, depth: 1, limit: 1 })
@@ -33,7 +29,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ActivityPage({ params }: Props) {
   const activity = await findActivity((await params).slug)
-  // No activity with this slug: the "not found" page, which explains and offers a way on.
   if (!activity) notFound()
 
   return (

@@ -3,7 +3,6 @@ import { publicContent } from '../access'
 import { checkUniqueSlug, requireExistingRelation } from '../lib/modelIntegrity'
 import { day, slug, startTime } from './fields'
 
-// A weekly lecture, tutoring session, workshop or book club that users can find by topic.
 export const Activities: CollectionConfig = {
   slug: 'activities',
   labels: { singular: 'Activity', plural: 'Activities' },
@@ -42,8 +41,6 @@ export const Activities: CollectionConfig = {
       type: 'textarea',
       required: true,
     },
-    // The many-to-many: an activity can cover several topics, and a topic can belong to several
-    // activities. Stored only here.
     {
       name: 'topics',
       type: 'relationship',

@@ -1,14 +1,7 @@
-// The photos on the site and where each one comes from. The files are in public/images. Every photo
-// shows an empty room (no people), and every one is shared under an open licence: the licences ask that
-// the photo is named with its photographer and licence, which the About page does (PhotoCredits).
-//
-// To add a photo: put the file in public/images, add it to PHOTOS below with its source, and use it
-// where a page needs it. A photo that is not in PHOTOS is not credited.
 import type { Activity } from '@/payload-types'
 
 export type Photo = {
   src: string
-  // What the photo shows, for people who cannot see it (a screen reader reads it out).
   alt: string
   width: number
   height: number
@@ -98,10 +91,8 @@ export const PHOTOS = {
   },
 } satisfies Record<string, Photo>
 
-/** The photo next to the home page's title. */
 export const HOME_PHOTO: Photo = PHOTOS.libraryStudyRoom
 
-// A room's photo, found by the room's address (its slug). A room an editor adds later gets the default.
 const ROOM_PHOTOS: Record<string, Photo> = {
   'room-schelde': PHOTOS.smallWhiteboard,
   'room-leie': PHOTOS.screenTable,
@@ -113,7 +104,6 @@ export function roomPhoto(slug: string): Photo {
   return ROOM_PHOTOS[slug] ?? DEFAULT_ROOM_PHOTO
 }
 
-// An activity's photo, by its kind: every kind has one, so a new activity always has a photo too.
 const ACTIVITY_PHOTOS: Record<Activity['kind'], Photo> = {
   lecture: PHOTOS.lectureHall,
   tutoring: PHOTOS.studyTables,
@@ -126,5 +116,4 @@ export function activityPhoto(kind: Activity['kind']): Photo {
   return ACTIVITY_PHOTOS[kind]
 }
 
-/** Every photo the site uses, for the credits. */
 export const ALL_PHOTOS: readonly Photo[] = Object.values(PHOTOS)

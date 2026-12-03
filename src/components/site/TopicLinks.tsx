@@ -1,12 +1,7 @@
-// What this is: the topics of one activity as a row of links. Each link opens the activities list for
-// that topic, so a user can go from an activity to a topic and see every activity on it.
-//
-// What to change for your own site: nothing; pass the activity's topics.
 import Link from 'next/link'
 import { topicAddress } from '@/lib/activities'
 import type { Topic } from '@/payload-types'
 
-// address: where each link goes. The default is the filtered list; a page can pass topicPageAddress.
 export function TopicLinks({ topics, address = topicAddress }: { topics: Topic[]; address?: (topic: Topic) => string }) {
   if (topics.length === 0) return null
   return (

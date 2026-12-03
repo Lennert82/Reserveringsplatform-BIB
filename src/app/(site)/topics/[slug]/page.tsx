@@ -1,6 +1,3 @@
-// One topic's page, /topics/<slug>: the other side of the many-to-many between activities and topics.
-// An activity's page links to each of its topics, and this page links back to each activity on the
-// topic. The link between them is stored once, on the activity; this page only reads it back.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -20,7 +17,6 @@ export const dynamic = 'force-dynamic'
 
 type Props = { params: Promise<{ slug: string }> }
 
-// cache(): the page and its browser-tab title ask for the same record once per visit.
 const findTopic = cache(async (slug: string) => {
   const payload = await getPayload({ config })
   const found = await payload.find({
@@ -41,7 +37,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TopicPage({ params }: Props) {
   const topic = await findTopic((await params).slug)
-  // No topic with this slug: the "not found" page, which explains and offers a way on.
   if (!topic) notFound()
 
   const payload = await getPayload({ config })
@@ -75,7 +70,6 @@ export default async function TopicPage({ params }: Props) {
           <ul className="grid gap-block">
             {activities.map((activity) => (
               <li key={activity.id} className="grid">
-                {/* alt="": the photo only decorates the card; the title and text next to it say everything. */}
                 <FramedCard
                   title={activity.title}
                   href={`/activities/${activity.slug}`}
