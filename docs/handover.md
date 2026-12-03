@@ -33,7 +33,7 @@ Written by: Lennert.
 
 ## Left out, and in which order
 
-1. More time slots: the slots we made end on 14 January 2027 (each room has them on its own weekday). Without new ones, users find no free room after that date. Users lose the most here, because task 1 stops working.
+1. More time slots: the slots we made end on 11 February 2027 (each room has them on its own weekday, four hours a day). Without new ones, users find no free room after that date. Users lose the most here, because task 1 stops working.
 2. A retest of the new home page with one person who has not seen the site (round 3 of the test report): the change was made from one report only.
 3. A test with a screen reader on the reservation form, the error summary and the activities page: a user of a screen reader may not hear which fields are wrong.
 4. Cancelling or changing a reservation (not in this version, see the brief): needs a way to prove who made it. Look at it again if a reservation has to be undone more than once.
@@ -43,7 +43,7 @@ Written by: Lennert.
 8. A second admin account and a tested restore of the database: today one account holds everything.
 
 - **What does not work yet, or could break:** There is no way for a user to cancel or change a reservation, and no confirmation e-mail. The site has one admin account only. Backup and restore have not been tested.
-- **What to do about it:** Add time slots for later dates in `/admin` before 14 January 2027. Create a second admin account. Test a restore of the database before the site is used for real.
+- **What to do about it:** Add time slots for later dates in `/admin` before 11 February 2027. Create a second admin account. Test a restore of the database before the site is used for real.
 
 ## How you will know it works
 
