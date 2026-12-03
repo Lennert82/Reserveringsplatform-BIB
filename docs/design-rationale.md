@@ -14,31 +14,31 @@ Written by: Martijn (design and accessibility), drafted with an AI assistant.
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| Ink, #001c54 | Text, thin frames and headings |
-| Ink soft, #46597a | Secondary text, such as the labels in the "At a glance" box |
+| Ink, #3a2150 | Text, thin frames and headings |
+| Ink soft, #6a5580 | Secondary text, such as the labels in the "At a glance" box |
 | Canvas, #ffffff | The background of every page |
-| Line, #cdd5e4 | Thin dividing lines |
-| Link and focus, #0d51d7 | Links, and the 3 px outline that shows where the keyboard focus is |
-| Blue tint, #eaf0fd | The background of the footer |
-| Mint, #33dfc8 | The brand colour and the colour of success; its wash, #e4fbf8, is the home page's hero panel |
-| Yellow, #ffcf11 | Warnings and notes, such as "Please note" on the confirmation page; its wash is #fff9df |
-| Coral, #ff6868 | Errors, such as "Not saved"; its wash is #fff0f0 |
-| Purple, #705bfe | A bright accent, used for decoration only |
+| Line, #e3d8ee | Thin dividing lines |
+| Link and focus, #7a2fb0 | Links, and the 3 px outline that shows where the keyboard focus is |
+| Blue tint (a light lilac), #f3ecfa | The background of the footer |
+| Mint, #8fd9c4 | The brand colour and the colour of success; its wash, #eefaf6, is the home page's hero panel |
+| Yellow, #ffd96a | Warnings and notes, such as "Please note" on the confirmation page; its wash is #fff8e1 |
+| Coral, #ff9aa8 | Errors, such as "Not saved"; its wash is #fff2f4 |
+| Purple, #b8a4f0 | A bright accent, used for decoration only |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| Ink, #001c54 | Canvas, #ffffff | 16.23 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink soft, #46597a | Canvas, #ffffff | 7.07 : 1 | The WCAG 2 formula, calculated in a script |
-| Link, #0d51d7 | Canvas, #ffffff | 6.61 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink, #001c54 | Mint, #33dfc8 | 9.68 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink, #001c54 | Blue tint, #eaf0fd | 14.2 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink, #001c54 | Yellow wash, #fff9df | 15.35 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink, #001c54 | Coral wash, #fff0f0 | 14.66 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #3a2150 | Canvas, #ffffff | 13.88 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink soft, #6a5580 | Canvas, #ffffff | 6.51 : 1 | The WCAG 2 formula, calculated in a script |
+| Link, #7a2fb0 | Canvas, #ffffff | 7.34 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #3a2150 | Mint, #8fd9c4 | 8.52 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #3a2150 | Blue tint (a light lilac), #f3ecfa | 12.02 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #3a2150 | Yellow wash, #fff8e1 | 13.06 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #3a2150 | Coral wash, #fff2f4 | 12.73 : 1 | The WCAG 2 formula, calculated in a script |
 
 All of these are above 4.5 : 1, the level web.dev calls "good" for normal text. We did not measure them in a browser tool; the CI's accessibility check (axe) passes on every page at 390 and 1100 px.
 
 - **Our fonts and sizes:** One font, Hanken Grotesk, for headings and body text. Body text is 1.0625 rem (17 px) with a line height of 1.65; small text is 0.875 rem. A page title (`text-3xl`) grows with the screen, from 2.125 rem to 3 rem. Lines of text are at most about 68 letters wide.
-- **Why these colours and fonts fit our users:** Our users are students, often on a phone and in a hurry. Dark navy text on white is easy to read, the colour never carries a meaning alone (a full time slot says "Full" in words, an error says "Not saved"), and the focus ring is a strong blue that is visible on every background. A large, plain font keeps the reservation form readable at arm's length.
+- **Why these colours and fonts fit our users:** Our users are students, often on a phone and in a hurry. Dark purple text on white is easy to read, the colour never carries a meaning alone (a full time slot says "Full" in words, an error says "Not saved"), and the focus ring is a strong purple that is visible on every background. A large, plain font keeps the reservation form readable at arm's length.
 
 ## Layout at phone and laptop width
 
@@ -92,5 +92,5 @@ The menu has five short links, so on a phone they wrap onto a second row instead
 
 ## What makes it our own
 
-- **What differs from the starter:** The words and the topic (rooms of a library instead of a bicycle clinic), the site's name, the pictures (the bicycle photo is gone; the site now has photos of empty rooms with open licences, credited on the About page), the header icon, the map on the Contact page, and the extra pages (How it works, with the room rules, and Questions and answers). The colours, the font and the layout are the starter's: we did not restyle them.
-- **What we kept from the starter, and why it fits our users:** The palette, the font, the layout and the form behaviour, because they already meet the contrast, keyboard and phone-width rules we checked, and our users need a plain, fast reservation form more than a new look. A design of our own, beyond the words and the topic, is not made yet.
+- **What differs from the starter:** The words and the topic (rooms of a library instead of a bicycle clinic), the site's name, the pictures (the bicycle photo is gone; the site now has photos of empty rooms with open licences, credited on the About page), the header icon, the map on the Contact page, and the extra pages (How it works, with the room rules and the questions and answers). The colours are our own since pull request #20 (a dark purple ink with soft mint, yellow and coral accents); the font and the layout are the starter's.
+- **What we kept from the starter, and why it fits our users:** The font, the layout and the form behaviour, because they already meet the keyboard and phone-width rules we checked (the new colours meet the contrast rules too, see the table above), and our users need a plain, fast reservation form more than a new look. A design of our own, beyond the words and the topic, is not made yet.
