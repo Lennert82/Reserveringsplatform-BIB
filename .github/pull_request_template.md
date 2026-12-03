@@ -6,10 +6,6 @@
 
 <!-- The preview link, and the steps someone follows to see the change working: which page to open, what to click or type, what they should see. -->
 
-## Screenshots
-
-<!-- One screenshot at 390 px wide (a phone) and one at 1100 px wide (a laptop) of the pages this changes. Leave this out when nothing visible changed. -->
-
 ## User checklist
 
 <!-- Tick each line you checked on the preview. -->
