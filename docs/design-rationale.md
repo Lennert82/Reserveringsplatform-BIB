@@ -7,8 +7,8 @@ Written by: Martijn (design and accessibility), drafted with an AI assistant.
 
 ## Sketches
 
-- **Our sketches:** We did not make paper sketches. The pages are built from the starter's layouts, and the pictures of the pages are the live pages themselves: `/`, `/rooms` and `/rooms/room-durme`.
-- **What we changed between them:** We changed the words, the topic, the pictures and the look: the starter's bicycle photo was removed from the home page (pull request #9), the bicycle icon in the header became a book icon (#10), the example texts on the room pages were replaced (#5), the colours were changed (#20), and the shapes were made flat (#21).
+- **Our sketches:** Martijn drew the room page by hand, once for a laptop (`docs/Schets_Laptop_Rooms.pdf`) and once for a phone (`docs/Schets_Telefoon_Rooms.pdf`). Both show the path "Rooms > Room name", the room's name, a picture, a short "about the room" (places, how many people it suits, location), the opening hours (8:00 to 16:00), and the booking: a time, a name and the button "Book this slot". On the laptop the text is on the left and the picture on the right; on the phone everything is one column, with the picture under the title. The built room page keeps this order and the path. It differs in two ways: the time is chosen from a list with one radio button per free hour instead of a drop-down, and the form also asks for an e-mail address. The other pages are built from the starter's layouts, and the pictures of the pages are the live pages themselves: `/`, `/rooms` and `/rooms/room-durme`.
+- **What we changed between the sketches and the starter:** We changed the words, the topic, the pictures and the look: the starter's bicycle photo was removed from the home page (pull request #9), the bicycle icon in the header became a book icon (#10), the example texts on the room pages were replaced (#5), the colours were changed (#20), and the shapes were made flat (#21).
 
 ## Palette and type
 
