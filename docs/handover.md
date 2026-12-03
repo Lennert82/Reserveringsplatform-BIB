@@ -47,8 +47,8 @@ Written by: Lennert.
 
 ## How you will know it works
 
-- **Reservations:** the number of bookings in `/admin` under Bookings, read once a week. If a week with open rooms has no booking, the owner looks at the reservation form on the live site first.
-- **Visits:** page views in the Analytics tab of the Vercel project, read once a week. On the Hobby plan we expect page views only (see `docs/decisions/analytics.md`). If views fall to nearly nothing for two weeks, the owner checks that the site still answers.
+- **Reservations:** the number of bookings in `/admin` under Bookings, read once a week. The number that makes the owner act: fewer than 3 bookings in a week with open rooms. Then the owner looks at the reservation form on the live site first.
+- **Visits:** page views in the Analytics tab of the Vercel project, read once a week. On the Hobby plan we expect page views only (see `docs/decisions/analytics.md`). The number that makes the owner act: fewer than 20 page views in a week, two weeks in a row. Then the owner checks that the site still answers.
 
 How to run, change and deploy the site safely:
 
