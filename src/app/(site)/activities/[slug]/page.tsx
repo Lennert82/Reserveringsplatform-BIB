@@ -10,7 +10,7 @@ import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
 import { TopicLinks } from '@/components/site/TopicLinks'
 import { activityPhoto } from '@/content/photos'
-import { KIND_LABEL, topicsOf } from '@/lib/activities'
+import { KIND_LABEL, topicPageAddress, topicsOf } from '@/lib/activities'
 import { formatWhen } from '@/lib/format'
 import config from '@/payload.config'
 
@@ -56,7 +56,7 @@ export default async function ActivityPage({ params }: Props) {
             <dt className="text-ink-soft">When</dt>
             <dd className="font-semibold">{formatWhen(activity)}</dd>
           </dl>
-          <TopicLinks topics={topicsOf(activity)} />
+          <TopicLinks topics={topicsOf(activity)} address={topicPageAddress} />
         </section>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/activities" variant="secondary">All activities</ButtonLink>
