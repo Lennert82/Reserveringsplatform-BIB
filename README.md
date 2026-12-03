@@ -1,8 +1,11 @@
-# Campus Cycle: the course starter
+# Boekenbrug: reserve a room, find an activity
 
-Campus Cycle is a small, complete website for a made-up bicycle repair service at a college. It is
-the starter of the course "Building better websites": you make your own copy, put it online, and
-learn by changing it. Later you can turn your copy into a site about your own topic.
+Boekenbrug is a website for a made-up city library. Users reserve a meeting room for a free hour and
+find the lectures and tutoring sessions on a topic they care about. It is the team project of the
+course "Building better websites" (team T01-E8NL), built from the course starter. Everything on the
+site is invented: no real people, rooms or reservations.
+
+Live site: <https://reserveringsplatform-bib-nu.vercel.app/>. The project documents are in `docs/`.
 
 **This is the version teams start from (autumn 2026).** It is tagged `course-2026-autumn`. Later
 changes to this template never reach a repository already made from it; the course gives those as
@@ -11,10 +14,10 @@ copy-paste changes instead, like [the recipes](docs/guides/recipes.md).
 **What you get:**
 
 - **A live website with a CMS.** The editing screen is at `/admin`, part of the site itself. Editors
-  change the pages, workshops, prices and images there, without touching code.
-- **Two example user tasks**, each small and commented, made to be adapted:
-  - *find a workshop* by topic and level (`/workshops`);
-  - *book a time slot* at the Saturday repair clinic (`/clinics/<slug>`).
+  change the pages, rooms, time slots, activities and images there, without touching code.
+- **Two user tasks**:
+  - *find an activity* (a lecture or a tutoring session) by topic (`/activities`);
+  - *reserve a room* for a free hour (`/rooms/<slug>`).
 - **Safety for your live database.** Its tables change only through migrations (migrations: the files
   that build and change the database's tables), and the build checks that every one has run. The
   starter's commands refuse to touch the live data from your own computer, and a preview that points
@@ -62,13 +65,13 @@ In short (the [local set-up guide](docs/guides/local-setup.md) explains each ste
 
 | Folder or file | What is in it |
 | --- | --- |
-| `src/collections` | The content model: one file per collection (workshops, topics, clinics, time slots, bookings, …) |
-| `src/globals/SiteFacts.ts` | **Site facts**: the pricing rule, the place and the e-mail address, kept once for every page |
+| `src/collections` | The content model: one file per collection (rooms, time slots, bookings, activities, topics, …). The collection `clinics` is shown as "Rooms" in `/admin` |
+| `src/globals/SiteFacts.ts` | **Site facts**: the place and the e-mail address, kept once for every page |
 | `src/app/(site)` | The public pages, one folder per address |
-| `src/components/site` | The parts the pages are made of: header, hero, cards, filters, booking form, … |
-| `src/tasks/find-workshop`, `src/tasks/book-slot` | The two example user tasks, each with a README on how it works and how to adapt it |
-| `src/content/campus-cycle.ts` | The example's facts: workshops, topics, prices, the clinic's hours |
-| `src/seed` | The example content and its photos, added once to a new database |
+| `src/components/site` | The parts the pages are made of: header, footer, cards, filters, booking form, … |
+| `src/tasks/book-slot` | The room reservation task, with a README on how it works |
+| `src/content/campus-cycle.ts` | The site's name and fixed facts (the file keeps its starter name on purpose) |
+| `src/seed` | The sample content and its photos, added once to a new database |
 | `src/app/(site)/globals.css` | The design tokens: every colour, font, size and space, in one place |
 | `src/migrations` | The migrations: every change to the database's tables, in order |
 | `scripts` | The build, the migration and seed runners, the guard that protects your live database, and the CI checks |
