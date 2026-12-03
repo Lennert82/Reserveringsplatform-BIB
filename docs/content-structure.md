@@ -17,7 +17,7 @@ record. Both are written in `src/course-check.config.ts`, where the course's che
 | Bookings: name, e-mail address and an optional note | Is my reservation saved? | Created by users through the reservation form | Nobody edits them; desk staff read them in `/admin` | The confirmation page | written |
 | Activities: title, kind, day, time, a short description | What does the library offer, and when? | Made up by the team | Desk staff, in `/admin` | The activities list and each activity's page | written in `/admin`; shown on the live activities pages |
 | Topics: name and a short description | What is there on a topic I care about? | Made up by the team | Desk staff, in `/admin` | The activities list, each topic's filtered list | written in `/admin`; shown on the live activities pages |
-| Plain pages: About, How it works, Room rules, Questions and answers, Contact, Privacy | How does this work, and what do I agree to? | Written by the team, checked against what the site does | The team's content-model pair, in `/admin` | The page of the same name | written |
+| Plain pages: About, How it works (with the room rules), Questions and answers, Contact, Privacy | How does this work, and what do I agree to? | Written by the team, checked against what the site does | The team's content-model pair, in `/admin` | The page of the same name | written |
 
 ## Content model
 
@@ -53,9 +53,8 @@ The drawing above was made on a computer, not on paper.
 | A room | `/rooms/<slug>` | Shows one room, its free hours and the reservation form | The confirmation page |
 | Activities | `/activities` | Task 2: lists the activities and filters them by topic; the topic is kept in the address (`/activities?topic=<slug>`) | Each activity |
 | An activity | `/activities/<slug>` | Shows one activity and its topics | The list of each topic |
-| About | `/about` | Says who we are and links to the other information pages | How it works, Room rules, Questions and answers |
-| How it works | `/how-it-works` | Explains reserving a room in four steps | Privacy, Rooms |
-| Room rules | `/room-rules` | Says what a group may and may not do in a room | Contact |
+| About | `/about` | Says who we are and links to the other information pages | How it works, Questions and answers |
+| How it works | `/how-it-works` | Explains reserving a room in four steps, and says what a group may and may not do in a room | Privacy, Rooms |
 | Questions and answers | `/faq` | Answers the questions people ask before they reserve | Privacy |
 | Contact | `/contact` | Shows how to reach the desk | Home |
 
