@@ -8,13 +8,13 @@ Written by: Martijn (design and accessibility), drafted with an AI assistant.
 ## Sketches
 
 - **Our sketches:** We did not make paper sketches. The pages are built from the starter's layouts, and the pictures of the pages are the live pages themselves: `/`, `/rooms` and `/rooms/room-durme`.
-- **What we changed between them:** We changed the words, the topic and the pictures, not the layout: the starter's bicycle photo was removed from the home page (pull request #9), the bicycle icon in the header became a book icon (#10), and the example texts on the room pages were replaced (#5).
+- **What we changed between them:** We changed the words, the topic, the pictures and the look: the starter's bicycle photo was removed from the home page (pull request #9), the bicycle icon in the header became a book icon (#10), the example texts on the room pages were replaced (#5), the colours were changed (#20), and the shapes were made flat (#21).
 
 ## Palette and type
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| Ink, #3a2150 | Text, thin frames and headings |
+| Ink, #3a2150 | Text, the header and headings |
 | Ink soft, #6a5580 | Secondary text, such as the labels in the "At a glance" box |
 | Canvas, #ffffff | The background of every page |
 | Line, #e3d8ee | Thin dividing lines |
@@ -44,7 +44,7 @@ All of these are above 4.5 : 1, the level web.dev calls "good" for normal text. 
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| Home | One column: the menu on top, then the hero with its title, one sentence and the buttons, then the rooms | The hero is split in two columns |
+| Home | One column: the menu on top, then the hero with its title, one sentence and the buttons, then the rooms | The hero is split in two columns: the text takes two thirds, the picture one third |
 | Rooms | One column: each room is a card with its day, hours, description and the button "Book a time slot" | The same list, with a reading width of about 48 rem, so lines stay short |
 | A room | One column: the "At a glance" box first, then the room text, then the reservation form. The time slots are one under the other | The "At a glance" box moves to the right, next to the text and the form. The time slots sit in two columns |
 | Activities | One column: the topic filter, then the activities one under the other | The same single column, with a reading width of about 48 rem |
@@ -92,5 +92,5 @@ The menu has five short links, so on a phone they wrap onto a second row instead
 
 ## What makes it our own
 
-- **What differs from the starter:** The words and the topic (rooms of a library instead of a bicycle clinic), the site's name, the pictures (the bicycle photo is gone; the site now has photos of empty rooms with open licences, credited on the About page), the header icon, the map on the Contact page, and the extra pages (How it works, with the room rules and the questions and answers). The colours are our own since pull request #20 (a dark purple ink with soft mint, yellow and coral accents); the font and the layout are the starter's.
-- **What we kept from the starter, and why it fits our users:** The font, the layout and the form behaviour, because they already meet the keyboard and phone-width rules we checked (the new colours meet the contrast rules too, see the table above), and our users need a plain, fast reservation form more than a new look. A design of our own, beyond the words and the topic, is not made yet.
+- **What differs from the starter:** The words and the topic (rooms of a library instead of a bicycle clinic), the site's name, the pictures (the bicycle photo is gone; the site now has photos of empty rooms with open licences, credited on the About page), the header icon, the map on the Contact page, and the extra pages (How it works, with the room rules and the questions and answers). The colours are our own since pull request #20 (a dark purple ink with soft mint, yellow and coral accents). Since pull request #21 the shapes are flat: no coloured blocks behind cards and buttons, thin light frames, small corners, a dark header with the menu in white, and a home page hero with a wider text column. The font and the page layouts are the starter's.
+- **What we kept from the starter, and why it fits our users:** The font, the page layouts and the form behaviour, because they already meet the keyboard and phone-width rules we checked (the new colours meet the contrast rules too, see the table above), and our users need a plain, fast reservation form more than a new look. The look of our own is the colours and the flat shapes above; we did not draw paper sketches first.
