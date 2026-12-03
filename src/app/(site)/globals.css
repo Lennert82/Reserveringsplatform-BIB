@@ -103,11 +103,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
-  --radius-panel: 1.5rem;
-  --frame-width: 2px;
-  --offset-size: 6px;
+  --radius-control: 0.25rem;
+  --radius-frame: 0.25rem;
+  --radius-panel: 0.25rem;
+  --frame-width: 1px;
+  --offset-size: 0px;
 
   /* Focus */
   --focus-width: 3px;
@@ -141,10 +141,9 @@
 
 /* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
 @utility framed {
-  border: var(--frame-width) solid var(--color-ink);
+  border: var(--frame-width) solid var(--color-line);
   border-radius: var(--radius-frame);
   background-color: var(--color-canvas);
-  box-shadow: var(--offset-size) var(--offset-size) 0 0 var(--offset-color, var(--color-brand));
 }
 
 /* The colour of a framed item's offset: offset-mint, offset-purple, offset-coral, offset-yellow... */

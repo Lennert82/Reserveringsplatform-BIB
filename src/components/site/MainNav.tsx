@@ -50,10 +50,10 @@ export function MainNav({ account = false, loggedIn = false }: { account?: boole
                 aria-current={current}
                 className={cn(
                   // The focus ring sits further out than elsewhere, so it clears the open page's offset frame.
-                  'flex min-h-11 items-center rounded-control px-3 font-semibold text-ink no-underline focus-visible:outline-offset-6',
+                  'flex min-h-11 items-center border-b-4 px-3 font-semibold text-canvas no-underline',
                   current
-                    ? 'framed rounded-control font-bold [--offset-size:4px]'
-                    : 'border-2 border-transparent hover:bg-blue-tint',
+                    ? 'border-mint font-bold'
+                    : 'border-transparent hover:border-canvas',
                 )}
               >
                 {label}
