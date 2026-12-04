@@ -40,13 +40,13 @@
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #3a2150;
-  --color-ink-soft: #6a5580;
+  --color-ink: #1e3a8a;
+  --color-ink-soft: #506499;
   --color-canvas: #ffffff;
-  --color-line: #e3d8ee;
-  --color-link: #7a2fb0;
-  --color-focus: #7a2fb0;
-  --color-blue-tint: #f3ecfa;
+  --color-line: #d3ddf0;
+  --color-link: #2563c9;
+  --color-focus: #2563c9;
+  --color-blue-tint: #eef3fc;
 
   --color-mint: #8fd9c4;
   --color-mint-tint: #c9eee2;
