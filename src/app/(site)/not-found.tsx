@@ -13,7 +13,7 @@ export default function NotFound() {
       <title>{`Page not found · ${SITE_NAME}`}</title>
       <PageTitle
         title="We could not find that page"
-        intro="The link may be mistyped, or the page was moved or removed. Try one of these instead:"
+        intro="The link may be mistyped, or the page was moved or removed. Try one of these, or use the menu at the top:"
       />
       <div className="flex flex-wrap gap-3 px-6 sm:px-10 lg:px-14">
         <ButtonLink href="/">Go to the home page</ButtonLink>
