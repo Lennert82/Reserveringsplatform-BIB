@@ -8,37 +8,37 @@ Written by: Martijn (design and accessibility), drafted with an AI assistant.
 ## Sketches
 
 - **Our sketches:** Martijn drew the room page by hand, once for a laptop (`docs/Schets_Laptop_Rooms.pdf`) and once for a phone (`docs/Schets_Telefoon_Rooms.pdf`). Both show the path "Rooms > Room name", the room's name, a picture, a short "about the room" (places, how many people it suits, location), the opening hours (8:00 to 16:00), and the booking: a time, a name and the button "Book this slot". On the laptop the text is on the left and the picture on the right; on the phone everything is one column, with the picture under the title. The built room page keeps this order and the path. It differs in two ways: the time is chosen from a list with one radio button per free hour instead of a drop-down, and the form also asks for an e-mail address. The other pages are built from the starter's layouts, and the pictures of the pages are the live pages themselves: `/`, `/rooms` and `/rooms/room-durme`.
-- **What we changed between the sketches and the starter:** We changed the words, the topic, the pictures and the look: the starter's bicycle photo was removed from the home page (pull request #9), the bicycle icon in the header became a book icon (#10), the example texts on the room pages were replaced (#5), the colours were changed (#20), and the shapes were made flat (#21).
+- **What we changed between the sketches and the starter:** We changed the words, the topic, the pictures and the look: the starter's bicycle photo was removed from the home page (pull request #9), the bicycle icon in the header became a book icon (#10), the example texts on the room pages were replaced (#5), the colours were changed (#20, #22 and #23), and the shapes were made flat (#21).
 
 ## Palette and type
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| Ink, #3a2150 | Text, the header and headings |
-| Ink soft, #6a5580 | Secondary text, such as the labels in the "At a glance" box |
+| Ink (dark blue), #1e3a8a | Text, the header and headings |
+| Ink soft, #506499 | Secondary text, such as the labels in the "At a glance" box |
 | Canvas, #ffffff | The background of every page |
-| Line, #e3d8ee | Thin dividing lines |
-| Link and focus, #7a2fb0 | Links, and the 3 px outline that shows where the keyboard focus is |
-| Blue tint (a light lilac), #f3ecfa | The background of the footer |
+| Line, #d3ddf0 | Thin dividing lines |
+| Link and focus, #2563c9 | Links, and the 3 px outline that shows where the keyboard focus is |
+| Blue tint (a very light blue), #eef3fc | The background of the footer |
 | Mint, #8fd9c4 | The brand colour and the colour of success; its wash, #eefaf6, is the home page's hero panel |
 | Yellow, #ffd96a | Warnings and notes, such as "Please note" on the confirmation page; its wash is #fff8e1 |
 | Coral, #ff9aa8 | Errors, such as "Not saved"; its wash is #fff2f4 |
-| Purple, #b8a4f0 | A bright accent, used for decoration only |
+| Purple (accent name), #8fd9c4 | Since pull request #23 the accent called purple in the code has the same value as mint, so the parts that use it (the activities and topic pages) look mint; decoration only |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| Ink, #3a2150 | Canvas, #ffffff | 13.88 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink soft, #6a5580 | Canvas, #ffffff | 6.51 : 1 | The WCAG 2 formula, calculated in a script |
-| Link, #7a2fb0 | Canvas, #ffffff | 7.34 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink, #3a2150 | Mint, #8fd9c4 | 8.52 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink, #3a2150 | Blue tint (a light lilac), #f3ecfa | 12.02 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink, #3a2150 | Yellow wash, #fff8e1 | 13.06 : 1 | The WCAG 2 formula, calculated in a script |
-| Ink, #3a2150 | Coral wash, #fff2f4 | 12.73 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #1e3a8a | Canvas, #ffffff | 10.36 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink soft, #506499 | Canvas, #ffffff | 5.79 : 1 | The WCAG 2 formula, calculated in a script |
+| Link, #2563c9 | Canvas, #ffffff | 5.67 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #1e3a8a | Mint, #8fd9c4 | 6.36 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #1e3a8a | Blue tint, #eef3fc | 9.30 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #1e3a8a | Yellow wash, #fff8e1 | 9.75 : 1 | The WCAG 2 formula, calculated in a script |
+| Ink, #1e3a8a | Coral wash, #fff2f4 | 9.50 : 1 | The WCAG 2 formula, calculated in a script |
 
 All of these are above 4.5 : 1, the level web.dev calls "good" for normal text. We did not measure them in a browser tool; the CI's accessibility check (axe) passes on every page at 390 and 1100 px.
 
 - **Our fonts and sizes:** One font, Hanken Grotesk, for headings and body text. Body text is 1.0625 rem (17 px) with a line height of 1.65; small text is 0.875 rem. A page title (`text-3xl`) grows with the screen, from 2.125 rem to 3 rem. Lines of text are at most about 68 letters wide.
-- **Why these colours and fonts fit our users:** Our users are students, often on a phone and in a hurry. Dark purple text on white is easy to read, the colour never carries a meaning alone (a full time slot says "Full" in words, an error says "Not saved"), and the focus ring is a strong purple that is visible on every background. A large, plain font keeps the reservation form readable at arm's length.
+- **Why these colours and fonts fit our users:** Our users are students, often on a phone and in a hurry. Dark blue text on white is easy to read, the colour never carries a meaning alone (a full time slot says "Full" in words, an error says "Not saved"), and the focus ring is a strong blue that is visible on every background. A large, plain font keeps the reservation form readable at arm's length.
 
 ## Layout at phone and laptop width
 
@@ -92,5 +92,5 @@ The menu has five short links, so on a phone they wrap onto a second row instead
 
 ## What makes it our own
 
-- **What differs from the starter:** The words and the topic (rooms of a library instead of a bicycle clinic), the site's name, the pictures (the bicycle photo is gone; the site now has photos of empty rooms with open licences, credited on the About page), the header icon, the map on the Contact page, and the extra pages (How it works, with the room rules and the questions and answers). The colours are our own since pull request #20 (a dark purple ink with soft mint, yellow and coral accents). Since pull request #21 the shapes are flat: no coloured blocks behind cards and buttons, thin light frames, small corners, a dark header with the menu in white, and a home page hero with a wider text column. The font and the page layouts are the starter's.
+- **What differs from the starter:** The words and the topic (rooms of a library instead of a bicycle clinic), the site's name, the pictures (the bicycle photo is gone; the site now has photos of empty rooms with open licences, credited on the About page), the header icon, the map on the Contact page, and the extra pages (How it works, with the room rules and the questions and answers). The colours are our own since pull requests #20, #22 and #23 (a dark blue ink and blue links, with soft mint, yellow and coral accents; the starter used a very dark navy and brighter accents). Since pull request #21 the shapes are flat: no coloured blocks behind cards and buttons, thin light frames, small corners, a dark header with the menu in white, and a home page hero with a wider text column. The font and the page layouts are the starter's.
 - **What we kept from the starter, and why it fits our users:** The font, the page layouts and the form behaviour, because they already meet the keyboard and phone-width rules we checked (the new colours meet the contrast rules too, see the table above), and our users need a plain, fast reservation form more than a new look. The look of our own is the colours and the flat shapes above; we did not draw paper sketches first.
