@@ -27,7 +27,7 @@ export default async function ClinicsPage() {
     <div className="pb-6">
       <PageTitle
         title="Rooms"
-        intro="Choose a room and book an hour for your group."
+        intro="Choose a room and book an hour for your group. Each room is open on its own weekday."
         image={DEFAULT_ROOM_PHOTO}
       />
       {clinics.length === 0 ? (
