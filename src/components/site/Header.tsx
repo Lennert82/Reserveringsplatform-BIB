@@ -7,7 +7,7 @@
 // links are in MainNav.tsx.
 import { headers } from 'next/headers'
 import Link from 'next/link'
-import { BookOpen } from 'lucide-react'
+import { Building2 } from 'lucide-react'
 import { getPayload } from 'payload'
 import { signOut } from '@/app/(site)/account/actions'
 import { Button } from '@/components/ui/button'
@@ -51,8 +51,8 @@ export async function Header() {
             href="/"
             className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-canvas no-underline"
           >
-            <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
-              <BookOpen aria-hidden="true" className="size-6" strokeWidth={2.25} />
+            <span className="framed grid size-10 place-items-center rounded-control bg-header-blue [--offset-size:3px]">
+              <Building2 aria-hidden="true" className="size-6 text-ink" strokeWidth={2.25} />
             </span>
             {SITE_NAME}
           </Link>
